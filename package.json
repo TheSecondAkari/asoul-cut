@@ -1,0 +1,36 @@
+{
+  "name": "asoul-cut",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@8.15.9",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "node tooling/scripts/sync-ffmpeg-core.cjs",
+    "sync:ffmpeg-core": "node tooling/scripts/sync-ffmpeg-core.cjs",
+    "build": "pnpm run build:extension && pnpm run build:desktop",
+    "check": "pnpm run check:extension && pnpm run check:desktop && pnpm run check:docs",
+    "dev:extension": "pnpm run sync:ffmpeg-core && pnpm --filter bilibili-video-cut run dev",
+    "build:extension": "pnpm run sync:ffmpeg-core && pnpm --filter bilibili-video-cut run build",
+    "check:extension": "pnpm run sync:ffmpeg-core && pnpm --filter bilibili-video-cut run check",
+    "dev:desktop": "pnpm --filter asoul-cut-desktop run dev",
+    "build:desktop": "pnpm --filter asoul-cut-desktop run build",
+    "check:desktop": "pnpm --filter asoul-cut-desktop run check",
+    "release:desktop": "node tooling/scripts/tauri/tag-release.cjs",
+    "release:desktop:dry": "node tooling/scripts/tauri/tag-release.cjs --dry-run",
+    "release:desktop:local": "node tooling/scripts/tauri/local-release.cjs",
+    "release:extension": "node tooling/scripts/extension/tag-release.cjs",
+    "release:extension:dry": "node tooling/scripts/extension/tag-release.cjs --dry-run",
+    "package:extension": "node tooling/scripts/extension/package.cjs",
+    "clean:cache": "node tooling/scripts/clean-cache.cjs",
+    "pack:changes": "node tooling/scripts/pack-changes.cjs",
+    "icons:generate": "node tooling/scripts/generate-icons.cjs",
+    "check:docs": "node tooling/scripts/checks/check-docs.cjs",
+    "verify:cli": "node tooling/scripts/cli-verify/cli-verify.cjs"
+  },
+  "devDependencies": {
+    "png2icons": "2.0.1",
+    "yazl": "2.5.1"
+  }
+}

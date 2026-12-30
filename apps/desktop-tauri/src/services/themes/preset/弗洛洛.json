@@ -1,0 +1,19 @@
+{
+  "preset": "flora",
+  "mode": "light",
+  "art": 90,
+  "veil": 0,
+  "glass": 42,
+  "surface": 70,
+  "radius": 14,
+  "blur": 0,
+  "position": 35,
+  "sidebarOpacity": 12,
+  "sidebarBlur": 6,
+  "titlebarOpacity": 72,
+  "titlebarBlur": 12,
+  "mascot": true,
+  "motion": true,
+  "fit": "cover",
+  "scope": "workspace"
+}

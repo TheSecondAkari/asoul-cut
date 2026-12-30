@@ -1,0 +1,16 @@
+/* Button 组件的尺寸修饰；颜色/底色/边框仍由 shared.css 的 *-button 类负责。 */
+.button--sm {
+  min-height: 28px;
+  padding: 5px 11px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+/* text 变体本身更扁，sm 只收一点横向内边距。 */
+.text-button.button--sm {
+  min-height: 0;
+  padding: 3px 7px;
+}
+/* loading：转圈与文字并存（Spin 取 currentColor），保留按钮宽度不跳动。 */
+.button.is-loading {
+  cursor: wait;
+}

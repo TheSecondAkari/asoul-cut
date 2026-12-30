@@ -1,0 +1,101 @@
+{
+  "subtitle": [
+    {
+      "document": "{\"body\":[{\"from\":0,\"to\":2,\"content\":\" 字幕\\\\测试\\r\\n第二行 \"},{\"from\":3.1239,\"to\":4.5679,\"content\":\"中间内容\"},{\"from\":7,\"to\":9,\"content\":\"结尾\"},{\"from\":10,\"to\":5,\"content\":\"无效\"}]}",
+      "range": null,
+      "expected": "1\n00:00:00,000 --> 00:00:02,000\n字幕\\测试\n第二行\n\n2\n00:00:03,123 --> 00:00:04,567\n中间内容\n\n3\n00:00:07,000 --> 00:00:09,000\n结尾\n"
+    },
+    {
+      "document": "{\"body\":[{\"from\":0,\"to\":2,\"content\":\" 字幕\\\\测试\\r\\n第二行 \"},{\"from\":3.1239,\"to\":4.5679,\"content\":\"中间内容\"},{\"from\":7,\"to\":9,\"content\":\"结尾\"},{\"from\":10,\"to\":5,\"content\":\"无效\"}]}",
+      "range": {
+        "startSeconds": 1.25,
+        "endSeconds": 8,
+        "durationSeconds": 6.75
+      },
+      "expected": "1\n00:00:00,000 --> 00:00:00,750\n字幕\\测试\n第二行\n\n2\n00:00:01,873 --> 00:00:03,317\n中间内容\n\n3\n00:00:05,750 --> 00:00:06,750\n结尾\n"
+    }
+  ],
+  "danmaku": {
+    "hex": "0a2f08e90710dc0b1801201928ffffff073204686173683a0de4b8ade69687414243f09f98804080a0f8fa0562036964310a2c08ea0710b8171805201928ffffff073204686173683a0a7be9a1b67d0d0ae8a18c4080a0f8fa0562036964320a2808eb071094231804201928ffffff073204686173683a06e5ba95e983a84080a0f8fa0562036964330a2508ec0710f02e1806201928ffffff073204686173683a036162634080a0f8fa0562036964340a2e08ed0710cc3a1807201928ffffff073204686173683a0ce9ab98e7baa7e4b8a2e5bc834080a0f8fa056203696435",
+    "items": [
+      {
+        "id": "id1",
+        "progressSeconds": 1.5,
+        "mode": 1,
+        "fontSize": 25,
+        "color": 16777215,
+        "midHash": "hash",
+        "content": "中文ABC😀",
+        "ctime": 1600000000,
+        "pool": 0
+      },
+      {
+        "id": "id2",
+        "progressSeconds": 3,
+        "mode": 5,
+        "fontSize": 25,
+        "color": 16777215,
+        "midHash": "hash",
+        "content": "{顶}\r\n行",
+        "ctime": 1600000000,
+        "pool": 0
+      },
+      {
+        "id": "id3",
+        "progressSeconds": 4.5,
+        "mode": 4,
+        "fontSize": 25,
+        "color": 16777215,
+        "midHash": "hash",
+        "content": "底部",
+        "ctime": 1600000000,
+        "pool": 0
+      },
+      {
+        "id": "id4",
+        "progressSeconds": 6,
+        "mode": 6,
+        "fontSize": 25,
+        "color": 16777215,
+        "midHash": "hash",
+        "content": "abc",
+        "ctime": 1600000000,
+        "pool": 0
+      },
+      {
+        "id": "id5",
+        "progressSeconds": 7.5,
+        "mode": 7,
+        "fontSize": 25,
+        "color": 16777215,
+        "midHash": "hash",
+        "content": "高级丢弃",
+        "ctime": 1600000000,
+        "pool": 0
+      }
+    ],
+    "historyHex": "6a0608f2ae0c207b",
+    "months": [
+      {
+        "date": "2026-10",
+        "count": 123
+      }
+    ],
+    "outputs": [
+      {
+        "range": null,
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<i>\n<chatid>0</chatid>\n<mission>0</mission>\n<maxlimit>0</maxlimit>\n<state>0</state>\n<real_name>0</real_name>\n<source>k-v</source>\n  <d p=\"1.500,1,25,16777215,1600000000,0,hash,id1\">中文ABC😀</d>\n  <d p=\"3.000,5,25,16777215,1600000000,0,hash,id2\">{顶}\r\n行</d>\n  <d p=\"4.500,4,25,16777215,1600000000,0,hash,id3\">底部</d>\n  <d p=\"6.000,6,25,16777215,1600000000,0,hash,id4\">abc</d>\n</i>",
+        "ass": "[Script Info]\n; 由 asoul-cut 根据 B 站弹幕生成\nScriptType: v4.00+\nPlayResX: 852\nPlayResY: 480\nScaledBorderAndShadow: yes\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Danmaku,Microsoft YaHei,31,&H00FFFFFF,&H000000FF,&H00100E0E,&H64000000,0,0,0,0,100,100,0,0,1,1.6,0,2,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.50,0:00:09.50,Danmaku,,0,0,0,,{\\an2\\move(917.1,30,-65.1,30,0,8000)}中文ABC😀\nDialogue: 0,0:00:03.00,0:00:08.00,Danmaku,,0,0,0,,{\\an8\\pos(426,14)}(顶) 行\nDialogue: 0,0:00:04.50,0:00:09.50,Danmaku,,0,0,0,,{\\an2\\pos(426,437)}底部\nDialogue: 0,0:00:06.00,0:00:14.00,Danmaku,,0,0,0,,{\\an2\\move(877.575,65,-25.575000000000003,65,0,8000)}abc"
+      },
+      {
+        "range": {
+          "startSeconds": 1.25,
+          "endSeconds": 8,
+          "durationSeconds": 6.75
+        },
+        "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<i>\n<chatid>0</chatid>\n<mission>0</mission>\n<maxlimit>0</maxlimit>\n<state>0</state>\n<real_name>0</real_name>\n<source>k-v</source>\n  <d p=\"0.250,1,25,16777215,1600000000,0,hash,id1\">中文ABC😀</d>\n  <d p=\"1.750,5,25,16777215,1600000000,0,hash,id2\">{顶}\r\n行</d>\n  <d p=\"3.250,4,25,16777215,1600000000,0,hash,id3\">底部</d>\n  <d p=\"4.750,6,25,16777215,1600000000,0,hash,id4\">abc</d>\n</i>",
+        "ass": "[Script Info]\n; 由 asoul-cut 根据 B 站弹幕生成\nScriptType: v4.00+\nPlayResX: 852\nPlayResY: 480\nScaledBorderAndShadow: yes\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Danmaku,Microsoft YaHei,31,&H00FFFFFF,&H000000FF,&H00100E0E,&H64000000,0,0,0,0,100,100,0,0,1,1.6,0,2,0,0,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.25,0:00:08.25,Danmaku,,0,0,0,,{\\an2\\move(917.1,30,-65.1,30,0,8000)}中文ABC😀\nDialogue: 0,0:00:01.75,0:00:06.75,Danmaku,,0,0,0,,{\\an8\\pos(426,14)}(顶) 行\nDialogue: 0,0:00:03.25,0:00:08.25,Danmaku,,0,0,0,,{\\an2\\pos(426,437)}底部\nDialogue: 0,0:00:04.75,0:00:12.75,Danmaku,,0,0,0,,{\\an2\\move(877.575,65,-25.575000000000003,65,0,8000)}abc"
+      }
+    ]
+  }
+}

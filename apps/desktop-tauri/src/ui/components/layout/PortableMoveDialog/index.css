@@ -1,0 +1,98 @@
+/* PortableMoveDialog 私有样式：migration-dialog/heading/paths/summary/auto/actions
+   （由 PortableMoveDialog/index.tsx 引入；app.css 规则在前，desktop-next.css 覆盖在后） */
+
+/* ---- app.css 基础规则 ---- */
+.migration-dialog {
+    display: grid;
+    width: min(540px, 100%);
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #d4dcda;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgb(12 28 23 / 24%);
+}
+.migration-heading {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: #42504c;
+}
+.migration-heading h2,
+.migration-heading p {
+    margin: 0;
+}
+.migration-heading h2 {
+    font-size: 17px;
+    line-height: 24px;
+}
+.migration-heading p {
+    margin-top: 3px;
+    color: #6c7774;
+    font-size: 12px;
+}
+.migration-paths {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+.migration-paths div {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 10px;
+    align-items: baseline;
+}
+.migration-paths dt {
+    color: #6c7774;
+    font-size: 12px;
+}
+.migration-paths dd {
+    margin: 0;
+    padding: 6px 8px;
+    font-size: 12px;
+    line-height: 18px;
+    word-break: break-all;
+    background: #f5f7f6;
+    border: 1px solid #e0e5e3;
+    border-radius: 6px;
+}
+.migration-summary {
+    margin: 0;
+    color: #42504c;
+    font-size: 13px;
+    line-height: 20px;
+}
+.migration-auto {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    color: #42504c;
+    font-size: 13px;
+}
+.migration-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.migration-dialog {
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 25px 100px #0003;
+}
+.migration-heading p,
+.migration-summary,
+.migration-auto,
+.migration-heading,
+.migration-paths dt {
+  color: var(--muted);
+}
+.migration-paths dd {
+  background: var(--tint);
+  border-color: var(--line);
+}

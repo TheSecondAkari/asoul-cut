@@ -1,0 +1,118 @@
+/* Toast 栈：顶部居中，高于模态（z-20）与 Popover（1200）。 */
+.toast-stack {
+  position: fixed;
+  z-index: 1300;
+  top: 16px;
+  left: 50%;
+  /* Windows 自绘/兼容帧下移到 40px 标题栏条带之下（40+8），规则见文件末尾。
+     custom 帧该条带在系统层按几何命中为非客户区（HTCAPTION/按钮），
+     浮层即使盖在上方也收不到点击（关闭按钮会失效）；
+     macOS 原生帧内容区在标题栏之外，保持 16px。 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.toast-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px 9px 12px;
+  color: var(--ink);
+  /* --surface-rgb 为逗号分隔三元组，须用 rgba() 老语法（不可与 / 混用） */
+  background: rgba(var(--surface-rgb), 0.98);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 10%),
+    0 12px 32px rgb(0 0 0 / 14%);
+  font-size: 12.5px;
+  line-height: 1.5;
+  pointer-events: auto;
+  animation: toast-in 0.16s ease;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-icon {
+  flex: 0 0 auto;
+}
+.toast-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+.toast-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.toast-close:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+/* 类型语义色（左侧强调条 + 图标）。 */
+.toast-item {
+  border-left: 3px solid var(--muted);
+}
+.toast-success {
+  border-left-color: var(--accent);
+}
+.toast-success .toast-icon {
+  color: var(--accent);
+}
+.toast-error {
+  border-left-color: var(--danger);
+}
+.toast-error .toast-icon {
+  color: var(--danger);
+}
+.toast-warning .toast-icon {
+  color: #d4880f;
+}
+.toast-warning {
+  border-left-color: #d4880f;
+}
+:root[data-theme-mode='dark'] .toast-warning {
+  border-left-color: #e2a93e;
+}
+:root[data-theme-mode='dark'] .toast-warning .toast-icon {
+  color: #e2a93e;
+}
+.toast-info .toast-icon {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-item {
+    animation: none;
+  }
+}
+
+/* Windows custom/compat 帧：避开顶部 40px 自绘标题栏（几何双写：
+   TitleBar/index.css 与 Rust TITLEBAR_HEIGHT_DIP 同为 40），另留 8px 间距。 */
+body.frame-custom .toast-stack,
+body.frame-compat .toast-stack {
+  top: 48px;
+}

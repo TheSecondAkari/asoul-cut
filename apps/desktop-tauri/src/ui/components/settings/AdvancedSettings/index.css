@@ -1,0 +1,37 @@
+/* 高级设置折叠区：标题是无边框按钮，展开后显示命令行/AI 两块额外能力。 */
+.advanced-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.advanced-toggle-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.advanced-chevron {
+  transition: transform 0.15s ease;
+}
+.advanced-chevron-open {
+  transform: rotate(180deg);
+}
+.advanced-body {
+  margin-top: 0;
+}
+.advanced-intro {
+  margin: 4px 0 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--tint);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}

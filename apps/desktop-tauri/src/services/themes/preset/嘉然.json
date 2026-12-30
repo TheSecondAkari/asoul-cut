@@ -1,0 +1,19 @@
+{
+  "preset": "diana",
+  "mode": "light",
+  "art": 90,
+  "veil": 0,
+  "glass": 42,
+  "surface": 85,
+  "radius": 14,
+  "blur": 0,
+  "position": 66,
+  "sidebarOpacity": 0,
+  "sidebarBlur": 0,
+  "titlebarOpacity": 0,
+  "titlebarBlur": 0,
+  "mascot": true,
+  "motion": true,
+  "fit": "contain",
+  "scope": "window"
+}

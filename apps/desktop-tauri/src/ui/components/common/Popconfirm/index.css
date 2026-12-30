@@ -1,0 +1,64 @@
+/* Popconfirm 气泡确认：警示图标 + 标题/说明 + 紧凑操作行。 */
+.popconfirm-popup {
+  width: max-content;
+  max-width: 280px;
+  padding: 12px 14px;
+}
+.popconfirm {
+  display: grid;
+  gap: 10px;
+}
+.popconfirm-body {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+.popconfirm-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #d4880f;
+}
+:root[data-theme-mode='dark'] .popconfirm-icon {
+  color: #e2a93e;
+}
+.popconfirm-text {
+  min-width: 0;
+}
+.popconfirm-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.popconfirm-content {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.popconfirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+/* 气泡内按钮用紧凑密度，不沿用按钮族 36px 高度。 */
+.popconfirm-actions .text-button,
+.popconfirm-actions .danger-button,
+.popconfirm-actions .primary-button {
+  min-height: 28px;
+  height: 28px;
+  padding: 3px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.popconfirm-actions .text-button {
+  color: var(--muted);
+}
+.popconfirm-actions .text-button:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+.popconfirm-actions .danger-button {
+  background: var(--danger);
+  color: var(--danger-contrast);
+}

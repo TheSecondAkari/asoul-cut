@@ -1,0 +1,166 @@
+/* Select 触发器：外观与 Input 对齐（36px / 8px 圆角 / 发丝边）。
+   focus 与展开态的边框 + 柔光在全局 base.css 统一处理。 */
+.ui-select {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+}
+.ui-select .popover-trigger {
+  width: 100%;
+  min-width: 0;
+}
+.ui-select-trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), 0.9);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+.ui-select-trigger:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+.ui-select-trigger:disabled {
+  color: var(--muted);
+  background: var(--tint);
+  cursor: not-allowed;
+  /* 覆盖全局 button:disabled 的半透明，与 Input 禁用态保持一致。 */
+  opacity: 1;
+}
+.ui-select-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-select-trigger.is-placeholder .ui-select-value {
+  color: var(--muted);
+}
+.ui-select-caret {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.ui-select-trigger[aria-expanded='true'] .ui-select-caret {
+  transform: rotate(180deg);
+}
+/* 提权到 (0,4,0)：sm 高度需压过全局 input:not(...) 规则的 (0,3,1) */
+.ui-select.is-sm .popover-trigger .ui-select-trigger {
+  height: 30px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* searchable：触发器本身就是 combobox 输入框，外观沿用 ui-input，
+   只补右侧 caret 留白与文本光标。 */
+.ui-select-combo-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+}
+/* 选择器提权到全局 input:not(...) 的 (0,3,1) 之上，保证右侧留白生效 */
+.ui-select .ui-select-combo-wrap .ui-select-trigger.is-combo {
+  padding-right: 28px;
+  text-align: left;
+  cursor: text;
+}
+.ui-select-combo-wrap .ui-select-caret {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ui-select-combo-wrap input[aria-expanded='true'] ~ .ui-select-caret {
+  transform: translateY(-50%) rotate(180deg);
+}
+/* sm 密度下输入框右侧 caret 更紧凑 */
+.ui-select.is-sm .ui-select-combo-wrap .ui-select-trigger.is-combo {
+  padding-right: 24px;
+}
+
+/* 浮层：覆盖 Popover 默认的文案型内边距/宽度/圆角，改为菜单容器。 */
+.select-popup {
+  max-width: 380px;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: var(--menu-shadow);
+}
+.select-popbody {
+  display: flex;
+  flex-direction: column;
+  max-width: 368px;
+}
+.select-menu {
+  display: block;
+  max-width: 368px;
+  max-height: 272px;
+  overflow-y: auto;
+  /* 滚到菜单两端不把滚动链传给背后页面 */
+  overscroll-behavior: contain;
+}
+.select-empty {
+  display: block;
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: default;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  color: var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+.select-option-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* 鼠标悬停与键盘激活共用高亮（JS 在 mousemove 时同步 active）。 */
+.select-option.is-active {
+  background: var(--tint);
+}
+/* 选中项：强调色文字 + 更实一点的浅底 + 对勾。 */
+.select-option.is-selected {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-weight: 600;
+}
+.select-option.is-selected.is-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.select-option-tick {
+  flex: 0 0 auto;
+}
+.select-option.is-disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* 尊重减少动态偏好：箭头不旋转。 */
+.no-motion .ui-select-caret {
+  transition: none;
+}

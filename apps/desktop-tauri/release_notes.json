@@ -1,0 +1,8 @@
+{
+  "releaseNotes": [
+    "修复部分视频导出后音画不同步",
+    "新增「不要音频」选项：视频任务允许只导出画面，不下载也不封装音轨，适合只要画面的切片场景。",
+    "更新请下载整包后替换原目录：Windows 选择 asoul-cut-windows-x64-*.zip，macOS 选择 asoul-cut-mac-universal-*.zip。页面中的 Source code 压缩包由 Gitee 自动生成，不是应用产物。"
+  ],
+  "mandatory": false
+}

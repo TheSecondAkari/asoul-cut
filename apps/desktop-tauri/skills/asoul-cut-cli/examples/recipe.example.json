@@ -1,0 +1,47 @@
+[
+  {
+    "bvid": "BV1rR4y157pq",
+    "page": 1,
+    "kind": "video",
+    "scope": "clip",
+    "start": "00:30",
+    "end": "01:30",
+    "heightMax": 1080,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "allowFallback": true,
+    "withSubtitle": true,
+    "withDanmaku": true,
+    "out": "./downloads"
+  },
+  {
+    "bvid": "BV1rR4y157pq",
+    "page": 1,
+    "kind": "audio",
+    "scope": "full",
+    "audioCodec": "aac",
+    "allowFallback": false,
+    "out": "./downloads",
+    "name": "002_full_audio"
+  },
+  {
+    "bvid": "BV1rR4y157pq",
+    "page": 1,
+    "kind": "video",
+    "scope": "clip",
+    "start": "02:00",
+    "end": "02:40",
+    "withSubtitle": true,
+    "out": "./downloads",
+    "name": "03_重点片段"
+  },
+  {
+    "bvid": "BV1rR4y157pq",
+    "page": 1,
+    "kind": "video",
+    "scope": "full",
+    "noAudio": true,
+    "out": "./downloads",
+    "name": "004_纯画面"
+  }
+]

@@ -1,0 +1,23 @@
+/* Tooltip 深色气泡：取主题 --ink 作底，浅文字；暗色主题下 --ink 变浅，文字转深。
+   比浮层更紧凑、无描边、阴影更轻。 */
+.tooltip-popup {
+  max-width: 260px;
+  padding: 5px 9px;
+  color: #f7faf8;
+  background: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+:root[data-theme-mode='dark'] .tooltip-popup {
+  color: #1a2420;
+}
+/* 深色气泡无描边，箭头只保留同色背景，去掉 Popover 的边框色。 */
+.tooltip-popup .popover-arrow {
+  border: 0;
+  background: var(--ink);
+}

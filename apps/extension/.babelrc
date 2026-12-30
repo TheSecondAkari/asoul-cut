@@ -1,0 +1,26 @@
+{
+  "presets": [
+    "@babel/preset-env",
+    "@babel/preset-react"
+    // "react-app"
+  ],
+  "plugins": [
+    // "@babel/plugin-proposal-class-properties",
+    "react-hot-loader/babel",
+    [
+      "babel-plugin-transform-builtin-extend",
+      {
+        "globals": ["DataView"]
+      }
+    ]
+    // [
+    //   "babel-plugin-import",
+    //   {
+    //     "libraryName": "@arco-design/web-react",
+    //     "libraryDirectory": "es",
+    //     "camel2DashComponentName": false,
+    //     "style": true // 样式按需加载
+    //   }
+    // ]
+  ]
+}

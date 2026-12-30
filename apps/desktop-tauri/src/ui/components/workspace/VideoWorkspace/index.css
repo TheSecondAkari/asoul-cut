@@ -1,0 +1,53 @@
+/* VideoWorkspace 私有样式：source-control 与添加弹窗内 source-picker 的覆盖
+   （add-dialog/add-close/dialog-back 等；由 VideoWorkspace/index.tsx 引入，
+   app.css 规则在前，desktop-next.css 覆盖在后，媒体查询沉底） */
+
+/* ---- app.css 基础规则 ---- */
+.source-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+}
+.source-control .secondary-button {
+    min-width: 92px;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.add-dialog {
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 25px 100px #0003;
+}
+.add-dialog {
+  position: relative;
+  width: min(820px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+.add-dialog .source-picker > .section-heading {
+  padding-right: 104px;
+}
+.dialog-back {
+  position: absolute;
+  top: 20px;
+  right: 62px;
+  z-index: 1;
+}
+.add-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+.source-control {
+        grid-template-columns: 1fr;
+    }
+.source-control .secondary-button {
+        width: 100%;
+    }
+}

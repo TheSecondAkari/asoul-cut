@@ -1,0 +1,36 @@
+/* Input 标准外观：与按钮同高（36px），8px 圆角，表面色底 + 发丝边。
+   focus 规则在全局 base.css（边框转 accent + 贴边柔光）。 */
+.ui-input {
+  display: block;
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 11px;
+  font-size: 13px;
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), 0.9);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+.ui-input::placeholder {
+  color: var(--muted);
+}
+.ui-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--line-strong);
+}
+.ui-input:disabled {
+  color: var(--muted);
+  background: var(--tint);
+  cursor: not-allowed;
+}
+/* 错误态：危险色边框；focus 时柔光也转危险色。 */
+.ui-input.is-error {
+  border-color: var(--danger);
+}
+.ui-input.is-error:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+}

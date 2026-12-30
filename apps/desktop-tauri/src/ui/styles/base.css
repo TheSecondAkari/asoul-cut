@@ -1,0 +1,209 @@
+/* 全局底座：变量、reset、原生元素、滚动条、keyframes
+   由 app.css 与 desktop-next.css 归并而来，规则文本保持原样。 */
+
+/* ---- app.css 基础规则 ---- */
+:root {
+  color: #17201e;
+  background: #eef1f0;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #eef1f0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+/* focus 统一样式见文件后半部 desktop-next 覆盖层（token 化版本）。 */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes task-progress {
+  from {
+    transform: translateX(-25%);
+  }
+
+  to {
+    transform: translateX(210%);
+  }
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+:root {
+  --accent: #34796b;
+  /* 填充表面强调色（深色比 --accent 深一档以配白字）；JS 变量应用前与 --accent 相同。 */
+  --accent-strong: var(--accent);
+  --accent-ink: #fff;
+  --tint: #e5eee8;
+  --canvas: #f5f7f3;
+  --sidebar: #eef2eb;
+  --ink: #263d34;
+  --muted: #718078;
+  --line: #dfe7df;
+  --surface-rgb: 255, 255, 252;
+  --surface-alpha: 0.94;
+  --radius: 14px;
+  /* 危险语义色：危险按钮/删除 hover 与气泡确认。暗色在 :root[data-theme-mode='dark'] 覆盖。 */
+  --danger: #a43c3c;
+  --danger-tint: #f7ecec;
+  --danger-contrast: #ffffff;
+  /* 控件统一规格：输入类控件高度与按钮对齐（36px）；line-strong 为 hover 边框。 */
+  --control-height: 36px;
+  --control-radius: 8px;
+  --line-strong: color-mix(in srgb, var(--ink) 24%, var(--line));
+  /* focus：柔光（贴边 3px 环）与强环（按钮 outline）。 */
+  --focus-ring: color-mix(in srgb, var(--accent) 20%, transparent);
+  --focus-ring-strong: color-mix(in srgb, var(--accent) 52%, transparent);
+  /* 自研下拉菜单的浮起阴影，暗色加深。 */
+  --menu-shadow: 0 2px 8px rgb(0 0 0 / 10%), 0 12px 32px rgb(0 0 0 / 16%);
+  --art: none;
+  --mascot: none;
+  --art-opacity: 0.35;
+  --art-position: 68%;
+  --art-fit: cover;
+  --art-blur: 0px;
+  --content-veil: 62%;
+  --sidebar-opacity: 72%;
+  --sidebar-blur: 12px;
+  --titlebar-opacity: 72%;
+  --titlebar-blur: 12px;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+}
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 30%, transparent)
+    transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in srgb, var(--accent) 72%, transparent);
+}
+button {
+  color: inherit;
+}
+/* 按钮/摘要：贴近外沿的 2px 强调环，留 1px 呼吸间隙。 */
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus-ring-strong);
+  outline-offset: 1px;
+}
+/* 文本输入类控件：focus 时边框转强调色 + 贴边 3px 柔光，取代悬浮 outline。
+   checkbox/range/color/file 保留浏览器默认焦点表现。 */
+input:not([type='checkbox']):not([type='range']):not([type='color']):not(
+    [type='file']
+  ):focus-visible,
+select:focus-visible,
+.ui-select-trigger:focus-visible,
+.ui-select-trigger[aria-expanded='true'] {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+select,
+input:not([type='checkbox']):not([type='range']):not([type='color']) {
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 11px;
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), 0.9);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+input:not([type='checkbox']):not([type='range']):not([type='color']):not(
+    [type='file']
+  ):not(:disabled):hover,
+select:not(:disabled):hover {
+  border-color: var(--line-strong);
+}
+input[type='range'] {
+  width: 100%;
+  display: block;
+  margin-top: 12px;
+}
+input[type='color'] {
+  width: 100%;
+  height: 32px;
+  background: none;
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+input:disabled,
+select:disabled {
+  color: var(--muted);
+  background: var(--tint);
+}
+.no-motion *,
+.no-motion *:before,
+.no-motion *:after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* 危险色暗色覆盖：危险色变浅、浅红底改为半透明深红，保证深底上的对比度。
+   菜单阴影在深底上加浓，浮层仍有明确浮起感。 */
+:root[data-theme-mode='dark'] {
+  --danger: #ff8f86;
+  --danger-tint: rgb(164 60 60 / 22%);
+  --danger-contrast: #2a1412;
+  --menu-shadow: 0 2px 8px rgb(0 0 0 / 42%), 0 12px 32px rgb(0 0 0 / 56%);
+}

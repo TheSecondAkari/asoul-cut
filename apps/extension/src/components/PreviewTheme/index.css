@@ -1,0 +1,42 @@
+@keyframes bounce-down {
+  25% {
+    transform: translateY(-4px);
+  }
+
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(4px);
+  }
+}
+
+.trigger-button {
+  box-shadow: 0 0 4px 4px rgb(153 151 151 / 68%);
+  transition: all 0.5s ease;
+}
+
+.trigger-button:hover {
+  transform: scale(1.2);
+}
+
+.as-download-panel .arco-popconfirm-btn {
+  display: none;
+}
+
+.as-download-panel .arco-popconfirm-title {
+  margin: 0;
+}
+
+.as-download-panel .panel-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  border-radius: 0 0 25px 25px;
+}

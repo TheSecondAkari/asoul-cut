@@ -1,0 +1,81 @@
+h1 {
+  /* 这个主要处理arco全量样式引入带来的问题 */
+  margin: 0;
+}
+
+#handle-video-download {
+  position: fixed;
+  left: 40px;
+  bottom: 40px;
+  z-index: 1000;
+  
+  --color-text-1: black;
+}
+
+@keyframes bounce-down {
+  25% {
+    transform: translateY(-4px);
+  }
+
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(4px);
+  }
+}
+
+#handle-video-download .trigger-button {
+  box-shadow: 0 0 4px 4px rgb(153 151 151 / 68%);
+  transition: all 0.5s ease;
+}
+
+#handle-video-download .trigger-button:hover {
+  transform: scale(1.2);
+}
+
+#handle-video-download .as-download-panel .arco-popconfirm-btn {
+  display: none;
+}
+
+#handle-video-download .as-download-panel .arco-popconfirm-title {
+  margin: 0;
+}
+
+#handle-video-download .as-download-panel .panel-bg {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain;
+  pointer-events: none;
+  border-radius: 0 0 25px 25px;
+}
+
+@keyframes loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes re-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+
+  100% {
+    transform: rotate(-360deg);
+  }
+}

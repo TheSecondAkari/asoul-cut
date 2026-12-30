@@ -1,0 +1,101 @@
+/* LoginDialog 私有样式：login-dialog/login-heading/qr-frame
+   （由 LoginDialog/index.tsx 引入；app.css 规则在前，desktop-next.css 覆盖在后） */
+
+/* ---- app.css 基础规则 ---- */
+.login-dialog {
+    display: grid;
+    width: min(360px, 100%);
+    gap: 18px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d4dcda;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgb(12 28 23 / 24%);
+}
+/* 标题区使用 common/Modal 的标准 .modal-header。 */
+.qr-frame {
+    display: grid;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    place-items: center;
+    color: #899491;
+    background: #ffffff;
+    border: 1px solid #e0e5e3;
+}
+.qr-frame img {
+    display: block;
+    width: 218px;
+    height: 218px;
+}
+.login-dialog>.primary-button {
+    justify-self: center;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.login-dialog {
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 25px 100px #0003;
+}
+
+/* 强制登录闸门内容较多（理由列表 + 二维码），整体加宽。 */
+.login-dialog--forced {
+  width: min(440px, 100%);
+}
+
+/* 强制登录闸门：理由说明块。 */
+.login-required-note {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--tint);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.login-required-title {
+  margin: 0;
+  font-weight: 700;
+}
+.login-required-note ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+.login-required-note strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.login-required-privacy {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+/* 强制登录闸门底部：退出应用居左、刷新二维码+说明图标居右。 */
+.login-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+.login-refresh-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.login-refresh-info {
+  color: var(--muted);
+}
+.login-exit-button {
+  color: var(--danger);
+}
+

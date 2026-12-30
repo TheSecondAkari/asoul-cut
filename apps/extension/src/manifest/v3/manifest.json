@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "哔哩哔哩bilibili切片下载(A-SOUL)",
+  "version": "3.4.1",
+  "description": "【完全免费】具备b站视频、音频截取片段下载能力。比你们更喜欢向晚，向晚是我老婆！",
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.bundle.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon-34.png"
+  },
+  "icons": {
+    "128": "icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self';object-src 'self'"
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "*://*.bilibili.com/*",
+    "*://*.hdslb.com/*",
+    "*://*.bilivideo.com/*",
+    "*://*.mcdn.bilivideo.cn/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://www.bilibili.com/video/*",
+        "https://www.bilibili.com/video/*",
+        "http://www.bilibili.com/festival/*",
+        "https://www.bilibili.com/festival/*"
+      ],
+      "js": ["contentScript.bundle.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icon-128.png", "icon-34.png", "public/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

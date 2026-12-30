@@ -1,0 +1,161 @@
+# Tauri 桌面端双平台构建与发版。
+# 触发：
+#   1) 推送 tag tauri-v<x.y.z>（须与 apps/desktop-tauri/package.json version 一致）
+#      → 双平台构建 → 汇集 → GitHub Release → Gitee Release + update-tauri.json；
+#   2) workflow_dispatch 手动预演：只构建并跑离线 dry-run，不发布。
+# 插件由独立的 release-extension.yml（tag extension-v*）构建与发布，不上 Gitee。
+# 详见 docs/桌面端版本更新检查方案.md 第 6 节。
+name: release-tauri
+
+on:
+  push:
+    tags:
+      - 'tauri-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ matrix.artifact-key }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact-key: win-x64
+          - os: macos-latest
+            artifact-key: darwin-universal
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.20.7
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 必须在含 rust-toolchain.toml 的目录执行，target 才会装入实际使用的
+      # 1.98.1 工具链（在仓库根执行会装进 runner 默认工具链，构建仍报缺失）。
+      - name: Add x86_64 macOS target
+        if: matrix.artifact-key == 'darwin-universal'
+        working-directory: apps/desktop-tauri/src-tauri
+        run: |
+          rustup target add x86_64-apple-darwin
+          rustup target list --installed
+
+      # 冷构建约 4–8（Win）/8–15（Mac 双架构）分钟；命中缓存后仅重编 app crate。
+      # 缓存键自动包含 runner OS、Cargo.lock 与工具链，Mac 两个架构同在 target/ 内。
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop-tauri/src-tauri
+
+      - name: Verify tag version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#tauri-v}"
+          pkg_version="$(node -p "require('./apps/desktop-tauri/package.json').version")"
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} 与 apps/desktop-tauri/package.json 版本 ${pkg_version} 不一致"
+            exit 1
+          fi
+          echo "发布版本：${pkg_version}"
+
+      - name: Build native package
+        run: pnpm --filter asoul-cut-desktop run build
+
+      - name: Dry-run release gate (platform subset)
+        run: >-
+          pnpm --filter asoul-cut-desktop run release
+          -- --dry-run --platform ${{ matrix.artifact-key }}
+
+      # 只收发布 zip 与元数据：已解包目录会单独再压一层，使下载体积约翻倍；
+      # 发布链路（release.cjs）也只读取这三类文件。
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tauri-${{ matrix.artifact-key }}
+          path: |
+            apps/desktop-tauri/release/artifacts/${{ matrix.artifact-key }}/*.zip
+            apps/desktop-tauri/release/artifacts/${{ matrix.artifact-key }}/SHA256SUMS.txt
+            apps/desktop-tauri/release/artifacts/${{ matrix.artifact-key }}/build-info.json
+          if-no-files-found: error
+
+  publish:
+    name: publish GitHub + Gitee
+    needs: build
+    # 手动预演只构建；只有 tag 推送才执行真实发布。
+    if: startsWith(github.ref, 'refs/tags/tauri-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.20.7
+          cache: pnpm
+
+      # release.cjs/archive.cjs 只用到根 devDependencies 中的 yazl。
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tauri-win-x64
+          path: apps/desktop-tauri/release/artifacts/win-x64
+
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tauri-darwin-universal
+          path: apps/desktop-tauri/release/artifacts/darwin-universal
+
+      - name: Full offline release gate
+        run: node tooling/scripts/tauri/release.cjs --dry-run
+
+      - name: Prepare combined checksums
+        shell: bash
+        run: |
+          cat apps/desktop-tauri/release/artifacts/win-x64/SHA256SUMS.txt \
+              apps/desktop-tauri/release/artifacts/darwin-universal/SHA256SUMS.txt \
+              > apps/desktop-tauri/release/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          version="$(node -p "require('./apps/desktop-tauri/package.json').version")"
+          node tooling/scripts/github/publish-release.cjs \
+            --tag "tauri-v${version}" \
+            --title "A-SOUL Cut Desktop v${version}" \
+            --notes-file apps/desktop-tauri/release_notes.json \
+            --asset "apps/desktop-tauri/release/artifacts/win-x64/asoul-cut-windows-x64-${version}.zip" \
+            --asset "apps/desktop-tauri/release/artifacts/darwin-universal/asoul-cut-mac-universal-${version}.zip" \
+            --asset apps/desktop-tauri/release/SHA256SUMS.txt
+
+      - name: Publish release and update manifest
+        env:
+          ASOUL_GITEE_TOKEN: ${{ secrets.ASOUL_GITEE_TOKEN }}
+        run: node tooling/scripts/tauri/release.cjs

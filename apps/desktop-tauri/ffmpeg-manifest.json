@@ -1,0 +1,11 @@
+{
+  "description": "随仓库固定的已验收 vendor 文件 SHA256；来源与使用约定见 apps/desktop-tauri/AGENTS.md，不代表新下载或重新构建。",
+  "darwin-universal": {
+    "ffmpeg": "0de4afe1dd06508cd97a6544b664da2a61d7e112c1607f665be5849ad1ef3841",
+    "ffprobe": "588a40279aa6528d41d87d885d8af0c28b046463653e58611cd0846bac1226b3"
+  },
+  "win32-x64": {
+    "ffmpeg.exe": "d82d5ca2e4968425f773b731c635c53c47bb14ebb29e17d829c2e5e47b3e631d",
+    "ffprobe.exe": "f95bed8ae133e95da07eb87b25ee50091e201bf910e6a074db2ed8fab7dce57b"
+  }
+}

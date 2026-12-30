@@ -1,0 +1,84 @@
+# 浏览器插件 MV3 构建与 GitHub Release 发布。
+# 触发：
+#   1) 推送 tag extension-v<x.y.z>（须与 apps/extension/package.json version 一致）
+#      → 构建 + 检查 → zip + SHA256SUMS.txt → GitHub Release（不发布到 Gitee）；
+#   2) workflow_dispatch 手动预演：只构建、打包并上传 Actions artifact，不发布。
+# 详见 docs/桌面端版本更新检查方案.md 第 6.7 节。
+name: release-extension
+
+on:
+  push:
+    tags:
+      - 'extension-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build extension
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8.15.9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.20.7
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tag version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#extension-v}"
+          pkg_version="$(node -p "require('./apps/extension/package.json').version")"
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} 与 apps/extension/package.json 版本 ${pkg_version} 不一致"
+            exit 1
+          fi
+          echo "插件发布版本：${pkg_version}"
+
+      - name: Build extension
+        run: pnpm build:extension
+
+      - name: Check extension
+        run: pnpm check:extension
+
+      - name: Package extension
+        run: pnpm package:extension
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-v3
+          path: |
+            apps/extension/release/asoul-cut-extension-v3-*.zip
+            apps/extension/release/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/extension-v')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          version="$(node -p "require('./apps/extension/package.json').version")"
+          body="$(printf 'A-SOUL Cut 浏览器插件 v%s（Manifest V3，适用于 Chrome / Edge）。\n\n- 下载 zip 并解压后，在扩展管理页开启开发者模式，选择「加载已解压的扩展程序」并指向解压目录\n- SHA256 校验值见附件 SHA256SUMS.txt' "$version")"
+          node tooling/scripts/github/publish-release.cjs \
+            --tag "extension-v${version}" \
+            --title "A-SOUL Cut Extension v${version}" \
+            --body "$body" \
+            --asset "apps/extension/release/asoul-cut-extension-v3-${version}.zip" \
+            --asset apps/extension/release/SHA256SUMS.txt

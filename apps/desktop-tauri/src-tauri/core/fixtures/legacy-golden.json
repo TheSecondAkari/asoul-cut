@@ -1,0 +1,2931 @@
+{
+  "baseline": "legacy-ts-0.2.1",
+  "normalization": "只比较确定字段；selection 比较非空投影；时间九位小数；保留 completed 原序；不含真实凭据或签名 URL",
+  "indexes": [
+    {
+      "hex": "0000000000000000000000000000000000000080736964780000000000000001000003e800000000000000070000000800000064000007d09000000000000065000007d19000000100000066000007d29000000200000067000007d39000000300000068000007d49000000400000069000007d5900000050000006a000007d6900000060000006b000007d7900000070000000000000000",
+      "range": {
+        "start": 16,
+        "end": 151
+      },
+      "index": {
+        "segments": [
+          {
+            "startSeconds": 0,
+            "endSeconds": 2,
+            "durationSeconds": 2,
+            "byteRange": {
+              "start": 151,
+              "end": 250
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0
+          },
+          {
+            "startSeconds": 2,
+            "endSeconds": 4.001,
+            "durationSeconds": 2.001,
+            "byteRange": {
+              "start": 251,
+              "end": 351
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.001
+          },
+          {
+            "startSeconds": 4.001,
+            "endSeconds": 6.003,
+            "durationSeconds": 2.002,
+            "byteRange": {
+              "start": 352,
+              "end": 453
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.002
+          },
+          {
+            "startSeconds": 6.003,
+            "endSeconds": 8.006,
+            "durationSeconds": 2.003,
+            "byteRange": {
+              "start": 454,
+              "end": 556
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.003
+          },
+          {
+            "startSeconds": 8.006,
+            "endSeconds": 10.01,
+            "durationSeconds": 2.004,
+            "byteRange": {
+              "start": 557,
+              "end": 660
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.004
+          },
+          {
+            "startSeconds": 10.01,
+            "endSeconds": 12.015,
+            "durationSeconds": 2.005,
+            "byteRange": {
+              "start": 661,
+              "end": 765
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.005
+          },
+          {
+            "startSeconds": 12.015,
+            "endSeconds": 14.021,
+            "durationSeconds": 2.006,
+            "byteRange": {
+              "start": 766,
+              "end": 871
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.006
+          },
+          {
+            "startSeconds": 14.021,
+            "endSeconds": 16.028,
+            "durationSeconds": 2.007,
+            "byteRange": {
+              "start": 872,
+              "end": 978
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.007
+          }
+        ],
+        "headRange": {
+          "start": 0,
+          "end": 151
+        }
+      },
+      "boundaries": {
+        "startTimes": [
+          0,
+          2,
+          4.001,
+          6.003,
+          8.006,
+          10.01,
+          12.015,
+          14.021
+        ],
+        "endTimes": [
+          2,
+          4.001,
+          6.003,
+          8.006,
+          10.01,
+          12.015,
+          14.021,
+          16.028
+        ],
+        "index": {
+          "segments": [
+            {
+              "startSeconds": 0,
+              "endSeconds": 2,
+              "durationSeconds": 2,
+              "byteRange": {
+                "start": 151,
+                "end": 250
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0
+            },
+            {
+              "startSeconds": 2,
+              "endSeconds": 4.001,
+              "durationSeconds": 2.001,
+              "byteRange": {
+                "start": 251,
+                "end": 351
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.001
+            },
+            {
+              "startSeconds": 4.001,
+              "endSeconds": 6.003,
+              "durationSeconds": 2.002,
+              "byteRange": {
+                "start": 352,
+                "end": 453
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.002
+            },
+            {
+              "startSeconds": 6.003,
+              "endSeconds": 8.006,
+              "durationSeconds": 2.003,
+              "byteRange": {
+                "start": 454,
+                "end": 556
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.003
+            },
+            {
+              "startSeconds": 8.006,
+              "endSeconds": 10.01,
+              "durationSeconds": 2.004,
+              "byteRange": {
+                "start": 557,
+                "end": 660
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.004
+            },
+            {
+              "startSeconds": 10.01,
+              "endSeconds": 12.015,
+              "durationSeconds": 2.005,
+              "byteRange": {
+                "start": 661,
+                "end": 765
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.005
+            },
+            {
+              "startSeconds": 12.015,
+              "endSeconds": 14.021,
+              "durationSeconds": 2.006,
+              "byteRange": {
+                "start": 766,
+                "end": 871
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.006
+            },
+            {
+              "startSeconds": 14.021,
+              "endSeconds": 16.028,
+              "durationSeconds": 2.007,
+              "byteRange": {
+                "start": 872,
+                "end": 978
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.007
+            }
+          ],
+          "headRange": {
+            "start": 0,
+            "end": 151
+          }
+        }
+      },
+      "clips": [
+        {
+          "input": {
+            "start": 8.012,
+            "end": 12.015,
+            "video": true
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 151
+            },
+            "mediaRange": {
+              "start": 251,
+              "end": 765
+            },
+            "ffmpegStartSeconds": 6.012,
+            "ffmpegDurationSeconds": 4.003,
+            "downloadBytes": 667
+          }
+        },
+        {
+          "input": {
+            "start": 8.012,
+            "end": 12.015,
+            "video": false
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 151
+            },
+            "mediaRange": {
+              "start": 557,
+              "end": 765
+            },
+            "ffmpegStartSeconds": 0.006,
+            "ffmpegDurationSeconds": 4.003,
+            "downloadBytes": 361
+          }
+        },
+        {
+          "input": {
+            "start": 0,
+            "end": 100,
+            "video": false
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 151
+            },
+            "mediaRange": {
+              "start": 151,
+              "end": 978
+            },
+            "ffmpegStartSeconds": 0,
+            "ffmpegDurationSeconds": 16.028,
+            "downloadBytes": 980
+          }
+        }
+      ]
+    },
+    {
+      "hex": "00000000000000000000000000000000000000017369647800000000000000900100000000000001000003e8000000000000000000000000000000070000000800000064000007d09000000000000065000007d19000000100000066000007d29000000200000067000007d39000000300000068000007d49000000400000069000007d5900000050000006a000007d6900000060000006b000007d790000007",
+      "range": {
+        "start": 16,
+        "end": 159
+      },
+      "index": {
+        "segments": [
+          {
+            "startSeconds": 0,
+            "endSeconds": 2,
+            "durationSeconds": 2,
+            "byteRange": {
+              "start": 167,
+              "end": 266
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0
+          },
+          {
+            "startSeconds": 2,
+            "endSeconds": 4.001,
+            "durationSeconds": 2.001,
+            "byteRange": {
+              "start": 267,
+              "end": 367
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.001
+          },
+          {
+            "startSeconds": 4.001,
+            "endSeconds": 6.003,
+            "durationSeconds": 2.002,
+            "byteRange": {
+              "start": 368,
+              "end": 469
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.002
+          },
+          {
+            "startSeconds": 6.003,
+            "endSeconds": 8.006,
+            "durationSeconds": 2.003,
+            "byteRange": {
+              "start": 470,
+              "end": 572
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.003
+          },
+          {
+            "startSeconds": 8.006,
+            "endSeconds": 10.01,
+            "durationSeconds": 2.004,
+            "byteRange": {
+              "start": 573,
+              "end": 676
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.004
+          },
+          {
+            "startSeconds": 10.01,
+            "endSeconds": 12.015,
+            "durationSeconds": 2.005,
+            "byteRange": {
+              "start": 677,
+              "end": 781
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.005
+          },
+          {
+            "startSeconds": 12.015,
+            "endSeconds": 14.021,
+            "durationSeconds": 2.006,
+            "byteRange": {
+              "start": 782,
+              "end": 887
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.006
+          },
+          {
+            "startSeconds": 14.021,
+            "endSeconds": 16.028,
+            "durationSeconds": 2.007,
+            "byteRange": {
+              "start": 888,
+              "end": 994
+            },
+            "startsWithSap": true,
+            "sapType": 1,
+            "sapDeltaSeconds": 0.007
+          }
+        ],
+        "headRange": {
+          "start": 0,
+          "end": 159
+        }
+      },
+      "boundaries": {
+        "startTimes": [
+          0,
+          2,
+          4.001,
+          6.003,
+          8.006,
+          10.01,
+          12.015,
+          14.021
+        ],
+        "endTimes": [
+          2,
+          4.001,
+          6.003,
+          8.006,
+          10.01,
+          12.015,
+          14.021,
+          16.028
+        ],
+        "index": {
+          "segments": [
+            {
+              "startSeconds": 0,
+              "endSeconds": 2,
+              "durationSeconds": 2,
+              "byteRange": {
+                "start": 167,
+                "end": 266
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0
+            },
+            {
+              "startSeconds": 2,
+              "endSeconds": 4.001,
+              "durationSeconds": 2.001,
+              "byteRange": {
+                "start": 267,
+                "end": 367
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.001
+            },
+            {
+              "startSeconds": 4.001,
+              "endSeconds": 6.003,
+              "durationSeconds": 2.002,
+              "byteRange": {
+                "start": 368,
+                "end": 469
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.002
+            },
+            {
+              "startSeconds": 6.003,
+              "endSeconds": 8.006,
+              "durationSeconds": 2.003,
+              "byteRange": {
+                "start": 470,
+                "end": 572
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.003
+            },
+            {
+              "startSeconds": 8.006,
+              "endSeconds": 10.01,
+              "durationSeconds": 2.004,
+              "byteRange": {
+                "start": 573,
+                "end": 676
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.004
+            },
+            {
+              "startSeconds": 10.01,
+              "endSeconds": 12.015,
+              "durationSeconds": 2.005,
+              "byteRange": {
+                "start": 677,
+                "end": 781
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.005
+            },
+            {
+              "startSeconds": 12.015,
+              "endSeconds": 14.021,
+              "durationSeconds": 2.006,
+              "byteRange": {
+                "start": 782,
+                "end": 887
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.006
+            },
+            {
+              "startSeconds": 14.021,
+              "endSeconds": 16.028,
+              "durationSeconds": 2.007,
+              "byteRange": {
+                "start": 888,
+                "end": 994
+              },
+              "startsWithSap": true,
+              "sapType": 1,
+              "sapDeltaSeconds": 0.007
+            }
+          ],
+          "headRange": {
+            "start": 0,
+            "end": 159
+          }
+        }
+      },
+      "clips": [
+        {
+          "input": {
+            "start": 8.012,
+            "end": 12.015,
+            "video": true
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 159
+            },
+            "mediaRange": {
+              "start": 267,
+              "end": 781
+            },
+            "ffmpegStartSeconds": 6.012,
+            "ffmpegDurationSeconds": 4.003,
+            "downloadBytes": 675
+          }
+        },
+        {
+          "input": {
+            "start": 8.012,
+            "end": 12.015,
+            "video": false
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 159
+            },
+            "mediaRange": {
+              "start": 573,
+              "end": 781
+            },
+            "ffmpegStartSeconds": 0.006,
+            "ffmpegDurationSeconds": 4.003,
+            "downloadBytes": 369
+          }
+        },
+        {
+          "input": {
+            "start": 0,
+            "end": 100,
+            "video": false
+          },
+          "expected": {
+            "headRange": {
+              "start": 0,
+              "end": 159
+            },
+            "mediaRange": {
+              "start": 167,
+              "end": 994
+            },
+            "ffmpegStartSeconds": 0,
+            "ffmpegDurationSeconds": 16.028,
+            "downloadBytes": 988
+          }
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "range": {
+        "start": 7,
+        "end": 7
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 7,
+          "filename": "video-01234567-chunk-000000.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 134217734
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 134217734,
+          "filename": "video-01234567-chunk-000000.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 268435462
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 134217734,
+          "filename": "video-01234567-chunk-000000.part"
+        },
+        {
+          "index": 1,
+          "start": 134217735,
+          "end": 268435462,
+          "filename": "video-01234567-chunk-000001.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 536870921
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 134217735,
+          "filename": "video-01234567-chunk-000000.part"
+        },
+        {
+          "index": 1,
+          "start": 134217736,
+          "end": 268435464,
+          "filename": "video-01234567-chunk-000001.part"
+        },
+        {
+          "index": 2,
+          "start": 268435465,
+          "end": 402653193,
+          "filename": "video-01234567-chunk-000002.part"
+        },
+        {
+          "index": 3,
+          "start": 402653194,
+          "end": 536870921,
+          "filename": "video-01234567-chunk-000003.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 1073741831
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 268435463,
+          "filename": "video-01234567-chunk-000000.part"
+        },
+        {
+          "index": 1,
+          "start": 268435464,
+          "end": 536870919,
+          "filename": "video-01234567-chunk-000001.part"
+        },
+        {
+          "index": 2,
+          "start": 536870920,
+          "end": 805306375,
+          "filename": "video-01234567-chunk-000002.part"
+        },
+        {
+          "index": 3,
+          "start": 805306376,
+          "end": 1073741831,
+          "filename": "video-01234567-chunk-000003.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 5368709126
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 536870918,
+          "filename": "video-01234567-chunk-000000.part"
+        },
+        {
+          "index": 1,
+          "start": 536870919,
+          "end": 1073741830,
+          "filename": "video-01234567-chunk-000001.part"
+        },
+        {
+          "index": 2,
+          "start": 1073741831,
+          "end": 1610612742,
+          "filename": "video-01234567-chunk-000002.part"
+        },
+        {
+          "index": 3,
+          "start": 1610612743,
+          "end": 2147483654,
+          "filename": "video-01234567-chunk-000003.part"
+        },
+        {
+          "index": 4,
+          "start": 2147483655,
+          "end": 2684354566,
+          "filename": "video-01234567-chunk-000004.part"
+        },
+        {
+          "index": 5,
+          "start": 2684354567,
+          "end": 3221225478,
+          "filename": "video-01234567-chunk-000005.part"
+        },
+        {
+          "index": 6,
+          "start": 3221225479,
+          "end": 3758096390,
+          "filename": "video-01234567-chunk-000006.part"
+        },
+        {
+          "index": 7,
+          "start": 3758096391,
+          "end": 4294967302,
+          "filename": "video-01234567-chunk-000007.part"
+        },
+        {
+          "index": 8,
+          "start": 4294967303,
+          "end": 4831838214,
+          "filename": "video-01234567-chunk-000008.part"
+        },
+        {
+          "index": 9,
+          "start": 4831838215,
+          "end": 5368709126,
+          "filename": "video-01234567-chunk-000009.part"
+        }
+      ]
+    },
+    {
+      "range": {
+        "start": 7,
+        "end": 107374182406
+      },
+      "prefix": "video-01234567",
+      "expected": [
+        {
+          "index": 0,
+          "start": 7,
+          "end": 838860806,
+          "filename": "video-01234567-chunk-000000.part"
+        },
+        {
+          "index": 1,
+          "start": 838860807,
+          "end": 1677721606,
+          "filename": "video-01234567-chunk-000001.part"
+        },
+        {
+          "index": 2,
+          "start": 1677721607,
+          "end": 2516582406,
+          "filename": "video-01234567-chunk-000002.part"
+        },
+        {
+          "index": 3,
+          "start": 2516582407,
+          "end": 3355443206,
+          "filename": "video-01234567-chunk-000003.part"
+        },
+        {
+          "index": 4,
+          "start": 3355443207,
+          "end": 4194304006,
+          "filename": "video-01234567-chunk-000004.part"
+        },
+        {
+          "index": 5,
+          "start": 4194304007,
+          "end": 5033164806,
+          "filename": "video-01234567-chunk-000005.part"
+        },
+        {
+          "index": 6,
+          "start": 5033164807,
+          "end": 5872025606,
+          "filename": "video-01234567-chunk-000006.part"
+        },
+        {
+          "index": 7,
+          "start": 5872025607,
+          "end": 6710886406,
+          "filename": "video-01234567-chunk-000007.part"
+        },
+        {
+          "index": 8,
+          "start": 6710886407,
+          "end": 7549747206,
+          "filename": "video-01234567-chunk-000008.part"
+        },
+        {
+          "index": 9,
+          "start": 7549747207,
+          "end": 8388608006,
+          "filename": "video-01234567-chunk-000009.part"
+        },
+        {
+          "index": 10,
+          "start": 8388608007,
+          "end": 9227468806,
+          "filename": "video-01234567-chunk-000010.part"
+        },
+        {
+          "index": 11,
+          "start": 9227468807,
+          "end": 10066329606,
+          "filename": "video-01234567-chunk-000011.part"
+        },
+        {
+          "index": 12,
+          "start": 10066329607,
+          "end": 10905190406,
+          "filename": "video-01234567-chunk-000012.part"
+        },
+        {
+          "index": 13,
+          "start": 10905190407,
+          "end": 11744051206,
+          "filename": "video-01234567-chunk-000013.part"
+        },
+        {
+          "index": 14,
+          "start": 11744051207,
+          "end": 12582912006,
+          "filename": "video-01234567-chunk-000014.part"
+        },
+        {
+          "index": 15,
+          "start": 12582912007,
+          "end": 13421772806,
+          "filename": "video-01234567-chunk-000015.part"
+        },
+        {
+          "index": 16,
+          "start": 13421772807,
+          "end": 14260633606,
+          "filename": "video-01234567-chunk-000016.part"
+        },
+        {
+          "index": 17,
+          "start": 14260633607,
+          "end": 15099494406,
+          "filename": "video-01234567-chunk-000017.part"
+        },
+        {
+          "index": 18,
+          "start": 15099494407,
+          "end": 15938355206,
+          "filename": "video-01234567-chunk-000018.part"
+        },
+        {
+          "index": 19,
+          "start": 15938355207,
+          "end": 16777216006,
+          "filename": "video-01234567-chunk-000019.part"
+        },
+        {
+          "index": 20,
+          "start": 16777216007,
+          "end": 17616076806,
+          "filename": "video-01234567-chunk-000020.part"
+        },
+        {
+          "index": 21,
+          "start": 17616076807,
+          "end": 18454937606,
+          "filename": "video-01234567-chunk-000021.part"
+        },
+        {
+          "index": 22,
+          "start": 18454937607,
+          "end": 19293798406,
+          "filename": "video-01234567-chunk-000022.part"
+        },
+        {
+          "index": 23,
+          "start": 19293798407,
+          "end": 20132659206,
+          "filename": "video-01234567-chunk-000023.part"
+        },
+        {
+          "index": 24,
+          "start": 20132659207,
+          "end": 20971520006,
+          "filename": "video-01234567-chunk-000024.part"
+        },
+        {
+          "index": 25,
+          "start": 20971520007,
+          "end": 21810380806,
+          "filename": "video-01234567-chunk-000025.part"
+        },
+        {
+          "index": 26,
+          "start": 21810380807,
+          "end": 22649241606,
+          "filename": "video-01234567-chunk-000026.part"
+        },
+        {
+          "index": 27,
+          "start": 22649241607,
+          "end": 23488102406,
+          "filename": "video-01234567-chunk-000027.part"
+        },
+        {
+          "index": 28,
+          "start": 23488102407,
+          "end": 24326963206,
+          "filename": "video-01234567-chunk-000028.part"
+        },
+        {
+          "index": 29,
+          "start": 24326963207,
+          "end": 25165824006,
+          "filename": "video-01234567-chunk-000029.part"
+        },
+        {
+          "index": 30,
+          "start": 25165824007,
+          "end": 26004684806,
+          "filename": "video-01234567-chunk-000030.part"
+        },
+        {
+          "index": 31,
+          "start": 26004684807,
+          "end": 26843545606,
+          "filename": "video-01234567-chunk-000031.part"
+        },
+        {
+          "index": 32,
+          "start": 26843545607,
+          "end": 27682406406,
+          "filename": "video-01234567-chunk-000032.part"
+        },
+        {
+          "index": 33,
+          "start": 27682406407,
+          "end": 28521267206,
+          "filename": "video-01234567-chunk-000033.part"
+        },
+        {
+          "index": 34,
+          "start": 28521267207,
+          "end": 29360128006,
+          "filename": "video-01234567-chunk-000034.part"
+        },
+        {
+          "index": 35,
+          "start": 29360128007,
+          "end": 30198988806,
+          "filename": "video-01234567-chunk-000035.part"
+        },
+        {
+          "index": 36,
+          "start": 30198988807,
+          "end": 31037849606,
+          "filename": "video-01234567-chunk-000036.part"
+        },
+        {
+          "index": 37,
+          "start": 31037849607,
+          "end": 31876710406,
+          "filename": "video-01234567-chunk-000037.part"
+        },
+        {
+          "index": 38,
+          "start": 31876710407,
+          "end": 32715571206,
+          "filename": "video-01234567-chunk-000038.part"
+        },
+        {
+          "index": 39,
+          "start": 32715571207,
+          "end": 33554432006,
+          "filename": "video-01234567-chunk-000039.part"
+        },
+        {
+          "index": 40,
+          "start": 33554432007,
+          "end": 34393292806,
+          "filename": "video-01234567-chunk-000040.part"
+        },
+        {
+          "index": 41,
+          "start": 34393292807,
+          "end": 35232153606,
+          "filename": "video-01234567-chunk-000041.part"
+        },
+        {
+          "index": 42,
+          "start": 35232153607,
+          "end": 36071014406,
+          "filename": "video-01234567-chunk-000042.part"
+        },
+        {
+          "index": 43,
+          "start": 36071014407,
+          "end": 36909875206,
+          "filename": "video-01234567-chunk-000043.part"
+        },
+        {
+          "index": 44,
+          "start": 36909875207,
+          "end": 37748736006,
+          "filename": "video-01234567-chunk-000044.part"
+        },
+        {
+          "index": 45,
+          "start": 37748736007,
+          "end": 38587596806,
+          "filename": "video-01234567-chunk-000045.part"
+        },
+        {
+          "index": 46,
+          "start": 38587596807,
+          "end": 39426457606,
+          "filename": "video-01234567-chunk-000046.part"
+        },
+        {
+          "index": 47,
+          "start": 39426457607,
+          "end": 40265318406,
+          "filename": "video-01234567-chunk-000047.part"
+        },
+        {
+          "index": 48,
+          "start": 40265318407,
+          "end": 41104179206,
+          "filename": "video-01234567-chunk-000048.part"
+        },
+        {
+          "index": 49,
+          "start": 41104179207,
+          "end": 41943040006,
+          "filename": "video-01234567-chunk-000049.part"
+        },
+        {
+          "index": 50,
+          "start": 41943040007,
+          "end": 42781900806,
+          "filename": "video-01234567-chunk-000050.part"
+        },
+        {
+          "index": 51,
+          "start": 42781900807,
+          "end": 43620761606,
+          "filename": "video-01234567-chunk-000051.part"
+        },
+        {
+          "index": 52,
+          "start": 43620761607,
+          "end": 44459622406,
+          "filename": "video-01234567-chunk-000052.part"
+        },
+        {
+          "index": 53,
+          "start": 44459622407,
+          "end": 45298483206,
+          "filename": "video-01234567-chunk-000053.part"
+        },
+        {
+          "index": 54,
+          "start": 45298483207,
+          "end": 46137344006,
+          "filename": "video-01234567-chunk-000054.part"
+        },
+        {
+          "index": 55,
+          "start": 46137344007,
+          "end": 46976204806,
+          "filename": "video-01234567-chunk-000055.part"
+        },
+        {
+          "index": 56,
+          "start": 46976204807,
+          "end": 47815065606,
+          "filename": "video-01234567-chunk-000056.part"
+        },
+        {
+          "index": 57,
+          "start": 47815065607,
+          "end": 48653926406,
+          "filename": "video-01234567-chunk-000057.part"
+        },
+        {
+          "index": 58,
+          "start": 48653926407,
+          "end": 49492787206,
+          "filename": "video-01234567-chunk-000058.part"
+        },
+        {
+          "index": 59,
+          "start": 49492787207,
+          "end": 50331648006,
+          "filename": "video-01234567-chunk-000059.part"
+        },
+        {
+          "index": 60,
+          "start": 50331648007,
+          "end": 51170508806,
+          "filename": "video-01234567-chunk-000060.part"
+        },
+        {
+          "index": 61,
+          "start": 51170508807,
+          "end": 52009369606,
+          "filename": "video-01234567-chunk-000061.part"
+        },
+        {
+          "index": 62,
+          "start": 52009369607,
+          "end": 52848230406,
+          "filename": "video-01234567-chunk-000062.part"
+        },
+        {
+          "index": 63,
+          "start": 52848230407,
+          "end": 53687091206,
+          "filename": "video-01234567-chunk-000063.part"
+        },
+        {
+          "index": 64,
+          "start": 53687091207,
+          "end": 54525952006,
+          "filename": "video-01234567-chunk-000064.part"
+        },
+        {
+          "index": 65,
+          "start": 54525952007,
+          "end": 55364812806,
+          "filename": "video-01234567-chunk-000065.part"
+        },
+        {
+          "index": 66,
+          "start": 55364812807,
+          "end": 56203673606,
+          "filename": "video-01234567-chunk-000066.part"
+        },
+        {
+          "index": 67,
+          "start": 56203673607,
+          "end": 57042534406,
+          "filename": "video-01234567-chunk-000067.part"
+        },
+        {
+          "index": 68,
+          "start": 57042534407,
+          "end": 57881395206,
+          "filename": "video-01234567-chunk-000068.part"
+        },
+        {
+          "index": 69,
+          "start": 57881395207,
+          "end": 58720256006,
+          "filename": "video-01234567-chunk-000069.part"
+        },
+        {
+          "index": 70,
+          "start": 58720256007,
+          "end": 59559116806,
+          "filename": "video-01234567-chunk-000070.part"
+        },
+        {
+          "index": 71,
+          "start": 59559116807,
+          "end": 60397977606,
+          "filename": "video-01234567-chunk-000071.part"
+        },
+        {
+          "index": 72,
+          "start": 60397977607,
+          "end": 61236838406,
+          "filename": "video-01234567-chunk-000072.part"
+        },
+        {
+          "index": 73,
+          "start": 61236838407,
+          "end": 62075699206,
+          "filename": "video-01234567-chunk-000073.part"
+        },
+        {
+          "index": 74,
+          "start": 62075699207,
+          "end": 62914560006,
+          "filename": "video-01234567-chunk-000074.part"
+        },
+        {
+          "index": 75,
+          "start": 62914560007,
+          "end": 63753420806,
+          "filename": "video-01234567-chunk-000075.part"
+        },
+        {
+          "index": 76,
+          "start": 63753420807,
+          "end": 64592281606,
+          "filename": "video-01234567-chunk-000076.part"
+        },
+        {
+          "index": 77,
+          "start": 64592281607,
+          "end": 65431142406,
+          "filename": "video-01234567-chunk-000077.part"
+        },
+        {
+          "index": 78,
+          "start": 65431142407,
+          "end": 66270003206,
+          "filename": "video-01234567-chunk-000078.part"
+        },
+        {
+          "index": 79,
+          "start": 66270003207,
+          "end": 67108864006,
+          "filename": "video-01234567-chunk-000079.part"
+        },
+        {
+          "index": 80,
+          "start": 67108864007,
+          "end": 67947724806,
+          "filename": "video-01234567-chunk-000080.part"
+        },
+        {
+          "index": 81,
+          "start": 67947724807,
+          "end": 68786585606,
+          "filename": "video-01234567-chunk-000081.part"
+        },
+        {
+          "index": 82,
+          "start": 68786585607,
+          "end": 69625446406,
+          "filename": "video-01234567-chunk-000082.part"
+        },
+        {
+          "index": 83,
+          "start": 69625446407,
+          "end": 70464307206,
+          "filename": "video-01234567-chunk-000083.part"
+        },
+        {
+          "index": 84,
+          "start": 70464307207,
+          "end": 71303168006,
+          "filename": "video-01234567-chunk-000084.part"
+        },
+        {
+          "index": 85,
+          "start": 71303168007,
+          "end": 72142028806,
+          "filename": "video-01234567-chunk-000085.part"
+        },
+        {
+          "index": 86,
+          "start": 72142028807,
+          "end": 72980889606,
+          "filename": "video-01234567-chunk-000086.part"
+        },
+        {
+          "index": 87,
+          "start": 72980889607,
+          "end": 73819750406,
+          "filename": "video-01234567-chunk-000087.part"
+        },
+        {
+          "index": 88,
+          "start": 73819750407,
+          "end": 74658611206,
+          "filename": "video-01234567-chunk-000088.part"
+        },
+        {
+          "index": 89,
+          "start": 74658611207,
+          "end": 75497472006,
+          "filename": "video-01234567-chunk-000089.part"
+        },
+        {
+          "index": 90,
+          "start": 75497472007,
+          "end": 76336332806,
+          "filename": "video-01234567-chunk-000090.part"
+        },
+        {
+          "index": 91,
+          "start": 76336332807,
+          "end": 77175193606,
+          "filename": "video-01234567-chunk-000091.part"
+        },
+        {
+          "index": 92,
+          "start": 77175193607,
+          "end": 78014054406,
+          "filename": "video-01234567-chunk-000092.part"
+        },
+        {
+          "index": 93,
+          "start": 78014054407,
+          "end": 78852915206,
+          "filename": "video-01234567-chunk-000093.part"
+        },
+        {
+          "index": 94,
+          "start": 78852915207,
+          "end": 79691776006,
+          "filename": "video-01234567-chunk-000094.part"
+        },
+        {
+          "index": 95,
+          "start": 79691776007,
+          "end": 80530636806,
+          "filename": "video-01234567-chunk-000095.part"
+        },
+        {
+          "index": 96,
+          "start": 80530636807,
+          "end": 81369497606,
+          "filename": "video-01234567-chunk-000096.part"
+        },
+        {
+          "index": 97,
+          "start": 81369497607,
+          "end": 82208358406,
+          "filename": "video-01234567-chunk-000097.part"
+        },
+        {
+          "index": 98,
+          "start": 82208358407,
+          "end": 83047219206,
+          "filename": "video-01234567-chunk-000098.part"
+        },
+        {
+          "index": 99,
+          "start": 83047219207,
+          "end": 83886080006,
+          "filename": "video-01234567-chunk-000099.part"
+        },
+        {
+          "index": 100,
+          "start": 83886080007,
+          "end": 84724940806,
+          "filename": "video-01234567-chunk-000100.part"
+        },
+        {
+          "index": 101,
+          "start": 84724940807,
+          "end": 85563801606,
+          "filename": "video-01234567-chunk-000101.part"
+        },
+        {
+          "index": 102,
+          "start": 85563801607,
+          "end": 86402662406,
+          "filename": "video-01234567-chunk-000102.part"
+        },
+        {
+          "index": 103,
+          "start": 86402662407,
+          "end": 87241523206,
+          "filename": "video-01234567-chunk-000103.part"
+        },
+        {
+          "index": 104,
+          "start": 87241523207,
+          "end": 88080384006,
+          "filename": "video-01234567-chunk-000104.part"
+        },
+        {
+          "index": 105,
+          "start": 88080384007,
+          "end": 88919244806,
+          "filename": "video-01234567-chunk-000105.part"
+        },
+        {
+          "index": 106,
+          "start": 88919244807,
+          "end": 89758105606,
+          "filename": "video-01234567-chunk-000106.part"
+        },
+        {
+          "index": 107,
+          "start": 89758105607,
+          "end": 90596966406,
+          "filename": "video-01234567-chunk-000107.part"
+        },
+        {
+          "index": 108,
+          "start": 90596966407,
+          "end": 91435827206,
+          "filename": "video-01234567-chunk-000108.part"
+        },
+        {
+          "index": 109,
+          "start": 91435827207,
+          "end": 92274688006,
+          "filename": "video-01234567-chunk-000109.part"
+        },
+        {
+          "index": 110,
+          "start": 92274688007,
+          "end": 93113548806,
+          "filename": "video-01234567-chunk-000110.part"
+        },
+        {
+          "index": 111,
+          "start": 93113548807,
+          "end": 93952409606,
+          "filename": "video-01234567-chunk-000111.part"
+        },
+        {
+          "index": 112,
+          "start": 93952409607,
+          "end": 94791270406,
+          "filename": "video-01234567-chunk-000112.part"
+        },
+        {
+          "index": 113,
+          "start": 94791270407,
+          "end": 95630131206,
+          "filename": "video-01234567-chunk-000113.part"
+        },
+        {
+          "index": 114,
+          "start": 95630131207,
+          "end": 96468992006,
+          "filename": "video-01234567-chunk-000114.part"
+        },
+        {
+          "index": 115,
+          "start": 96468992007,
+          "end": 97307852806,
+          "filename": "video-01234567-chunk-000115.part"
+        },
+        {
+          "index": 116,
+          "start": 97307852807,
+          "end": 98146713606,
+          "filename": "video-01234567-chunk-000116.part"
+        },
+        {
+          "index": 117,
+          "start": 98146713607,
+          "end": 98985574406,
+          "filename": "video-01234567-chunk-000117.part"
+        },
+        {
+          "index": 118,
+          "start": 98985574407,
+          "end": 99824435206,
+          "filename": "video-01234567-chunk-000118.part"
+        },
+        {
+          "index": 119,
+          "start": 99824435207,
+          "end": 100663296006,
+          "filename": "video-01234567-chunk-000119.part"
+        },
+        {
+          "index": 120,
+          "start": 100663296007,
+          "end": 101502156806,
+          "filename": "video-01234567-chunk-000120.part"
+        },
+        {
+          "index": 121,
+          "start": 101502156807,
+          "end": 102341017606,
+          "filename": "video-01234567-chunk-000121.part"
+        },
+        {
+          "index": 122,
+          "start": 102341017607,
+          "end": 103179878406,
+          "filename": "video-01234567-chunk-000122.part"
+        },
+        {
+          "index": 123,
+          "start": 103179878407,
+          "end": 104018739206,
+          "filename": "video-01234567-chunk-000123.part"
+        },
+        {
+          "index": 124,
+          "start": 104018739207,
+          "end": 104857600006,
+          "filename": "video-01234567-chunk-000124.part"
+        },
+        {
+          "index": 125,
+          "start": 104857600007,
+          "end": 105696460806,
+          "filename": "video-01234567-chunk-000125.part"
+        },
+        {
+          "index": 126,
+          "start": 105696460807,
+          "end": 106535321606,
+          "filename": "video-01234567-chunk-000126.part"
+        },
+        {
+          "index": 127,
+          "start": 106535321607,
+          "end": 107374182406,
+          "filename": "video-01234567-chunk-000127.part"
+        }
+      ]
+    }
+  ],
+  "fingerprints": [
+    {
+      "input": "",
+      "expected": "811c9dc5"
+    },
+    {
+      "input": "video:80:avc1:123",
+      "expected": "bfe72fc1"
+    },
+    {
+      "input": "中文😀:100:7-99",
+      "expected": "821be7fb"
+    }
+  ],
+  "names": [
+    {
+      "input": "ＡＢＣ / test.mp4",
+      "expected": "ABC test"
+    },
+    {
+      "input": "中文😀:标题.m4a",
+      "expected": "中文😀 标题"
+    },
+    {
+      "input": "... ",
+      "expected": "bilibili-clip"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "input": "x.flac",
+      "expected": "x.flac"
+    },
+    {
+      "input": "foo﻿barz",
+      "expected": "foo barz"
+    }
+  ],
+  "budgets": [
+    {
+      "input": {
+        "scope": "full",
+        "outputKind": "video",
+        "outputExtension": "mp4",
+        "sourceVideoBytes": 1000,
+        "sourceAudioBytes": 100,
+        "reusableBytes": 0
+      },
+      "expected": {
+        "workspaceRequiredBytes": 268438866,
+        "outputRequiredBytes": 268436666
+      }
+    },
+    {
+      "input": {
+        "scope": "clip",
+        "outputKind": "video",
+        "outputExtension": "mp4",
+        "sourceVideoBytes": 1000,
+        "sourceAudioBytes": 100,
+        "reusableBytes": 600
+      },
+      "expected": {
+        "workspaceRequiredBytes": 268440686,
+        "outputRequiredBytes": 268436666
+      }
+    },
+    {
+      "input": {
+        "scope": "clip",
+        "outputKind": "audio",
+        "outputExtension": "flac",
+        "sourceVideoBytes": 0,
+        "sourceAudioBytes": 1001,
+        "reusableBytes": 10000
+      },
+      "expected": {
+        "workspaceRequiredBytes": 268439460,
+        "outputRequiredBytes": 268437458
+      }
+    },
+    {
+      "input": {
+        "scope": "full",
+        "outputKind": "subtitle",
+        "outputExtension": "srt",
+        "sourceVideoBytes": 0,
+        "sourceAudioBytes": 0,
+        "reusableBytes": 0
+      },
+      "expected": {
+        "workspaceRequiredBytes": 290455552,
+        "outputRequiredBytes": 279969792
+      }
+    },
+    {
+      "input": {
+        "scope": "full",
+        "outputKind": "audio",
+        "outputExtension": "m4a",
+        "sourceVideoBytes": 0,
+        "sourceAudioBytes": 8589934592,
+        "reusableBytes": 0
+      },
+      "expected": {
+        "workspaceRequiredBytes": 26897232692,
+        "outputRequiredBytes": 9717363508
+      }
+    }
+  ],
+  "plans": [
+    {
+      "input": {
+        "scope": "full",
+        "outputKind": "video",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        }
+      },
+      "expected": {
+        "scope": "full",
+        "outputKind": "video",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "plannedDurationSeconds": 30,
+        "estimatedBytes": 33000,
+        "outputExtension": "mp4",
+        "sourceUrl": "https://www.bilibili.com/video/BV1234567890"
+      }
+    },
+    {
+      "input": {
+        "scope": "clip",
+        "outputKind": "video",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "startSeconds": 8.006,
+        "endSeconds": 12.015,
+        "clipBoundaries": {
+          "startTimes": [
+            0,
+            2,
+            4.001,
+            6.003,
+            8.006,
+            10.01,
+            12.015,
+            14.021
+          ],
+          "endTimes": [
+            2,
+            4.001,
+            6.003,
+            8.006,
+            10.01,
+            12.015,
+            14.021,
+            16.028
+          ],
+          "index": {
+            "segments": [
+              {
+                "startSeconds": 0,
+                "endSeconds": 2,
+                "durationSeconds": 2,
+                "byteRange": {
+                  "start": 151,
+                  "end": 250
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0
+              },
+              {
+                "startSeconds": 2,
+                "endSeconds": 4.001,
+                "durationSeconds": 2.001,
+                "byteRange": {
+                  "start": 251,
+                  "end": 351
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.001
+              },
+              {
+                "startSeconds": 4.001,
+                "endSeconds": 6.003,
+                "durationSeconds": 2.002,
+                "byteRange": {
+                  "start": 352,
+                  "end": 453
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.002
+              },
+              {
+                "startSeconds": 6.003,
+                "endSeconds": 8.006,
+                "durationSeconds": 2.003,
+                "byteRange": {
+                  "start": 454,
+                  "end": 556
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.003
+              },
+              {
+                "startSeconds": 8.006,
+                "endSeconds": 10.01,
+                "durationSeconds": 2.004,
+                "byteRange": {
+                  "start": 557,
+                  "end": 660
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.004
+              },
+              {
+                "startSeconds": 10.01,
+                "endSeconds": 12.015,
+                "durationSeconds": 2.005,
+                "byteRange": {
+                  "start": 661,
+                  "end": 765
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.005
+              },
+              {
+                "startSeconds": 12.015,
+                "endSeconds": 14.021,
+                "durationSeconds": 2.006,
+                "byteRange": {
+                  "start": 766,
+                  "end": 871
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.006
+              },
+              {
+                "startSeconds": 14.021,
+                "endSeconds": 16.028,
+                "durationSeconds": 2.007,
+                "byteRange": {
+                  "start": 872,
+                  "end": 978
+                },
+                "startsWithSap": true,
+                "sapType": 1,
+                "sapDeltaSeconds": 0.007
+              }
+            ],
+            "headRange": {
+              "start": 0,
+              "end": 151
+            }
+          }
+        }
+      },
+      "expected": {
+        "scope": "clip",
+        "outputKind": "video",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "range": {
+          "startSeconds": 8.006,
+          "endSeconds": 12.015,
+          "durationSeconds": 4.009
+        },
+        "videoTrackPlan": {
+          "headRange": {
+            "start": 0,
+            "end": 151
+          },
+          "mediaRange": {
+            "start": 251,
+            "end": 765
+          },
+          "ffmpegStartSeconds": 6.006,
+          "ffmpegDurationSeconds": 4.009,
+          "downloadBytes": 667
+        },
+        "plannedDurationSeconds": 4.009,
+        "estimatedBytes": 1067.9,
+        "outputExtension": "mp4",
+        "sourceUrl": "https://www.bilibili.com/video/BV1234567890"
+      }
+    },
+    {
+      "input": {
+        "scope": "clip",
+        "outputKind": "audio",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "startSeconds": 1.5,
+        "durationSeconds": 5
+      },
+      "expected": {
+        "scope": "clip",
+        "outputKind": "audio",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "range": {
+          "startSeconds": 1.5,
+          "endSeconds": 6.5,
+          "durationSeconds": 5
+        },
+        "plannedDurationSeconds": 5,
+        "estimatedBytes": 500,
+        "outputExtension": "m4a",
+        "sourceUrl": "https://www.bilibili.com/video/BV1234567890"
+      }
+    },
+    {
+      "input": {
+        "scope": "full",
+        "outputKind": "subtitle",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        }
+      },
+      "expected": {
+        "scope": "full",
+        "outputKind": "subtitle",
+        "selection": {
+          "video": {
+            "aid": 1,
+            "bvid": "BV1234567890",
+            "canonicalUrl": "https://www.bilibili.com/video/BV1234567890",
+            "title": "固定视频",
+            "coverUrl": "",
+            "owner": {
+              "mid": 1,
+              "name": "测试"
+            },
+            "durationSeconds": 30,
+            "parts": [
+              {
+                "cid": 1,
+                "page": 1,
+                "title": "固定分P",
+                "durationSeconds": 30
+              }
+            ],
+            "initialPartCid": 1
+          },
+          "part": {
+            "cid": 1,
+            "page": 1,
+            "title": "固定分P",
+            "durationSeconds": 30
+          },
+          "quality": {
+            "key": "80-h264",
+            "id": 80,
+            "label": "1080P",
+            "access": "free",
+            "video": {
+              "id": 80,
+              "urls": [],
+              "bandwidth": 8000,
+              "codecs": "avc1",
+              "codecFamily": "h264",
+              "initializationRange": {
+                "start": 0,
+                "end": 15
+              },
+              "indexRange": {
+                "start": 16,
+                "end": 151
+              }
+            }
+          },
+          "audio": {
+            "id": 30280,
+            "urls": [],
+            "bandwidth": 800,
+            "codecs": "mp4a",
+            "codecFamily": "aac",
+            "initializationRange": {
+              "start": 0,
+              "end": 15
+            },
+            "indexRange": {
+              "start": 16,
+              "end": 151
+            }
+          },
+          "subtitle": {
+            "id": "1",
+            "language": "zh-CN",
+            "label": "中文",
+            "sourceKind": "user",
+            "url": ""
+          }
+        },
+        "plannedDurationSeconds": 30,
+        "estimatedBytes": 0,
+        "outputExtension": "srt",
+        "sourceUrl": "https://www.bilibili.com/video/BV1234567890"
+      }
+    }
+  ],
+  "checkpoint": {
+    "version": 1,
+    "fingerprint": "fixed",
+    "resourceBytes": 536870922,
+    "range": {
+      "start": 7,
+      "end": 536870921
+    },
+    "chunks": [
+      {
+        "index": 0,
+        "start": 7,
+        "end": 134217735,
+        "filename": "video-01234567-chunk-000000.part"
+      },
+      {
+        "index": 1,
+        "start": 134217736,
+        "end": 268435464,
+        "filename": "video-01234567-chunk-000001.part"
+      },
+      {
+        "index": 2,
+        "start": 268435465,
+        "end": 402653193,
+        "filename": "video-01234567-chunk-000002.part"
+      },
+      {
+        "index": 3,
+        "start": 402653194,
+        "end": 536870921,
+        "filename": "video-01234567-chunk-000003.part"
+      }
+    ],
+    "completed": [
+      1,
+      0
+    ]
+  },
+  "disk": {
+    "download-tasks-v6": [
+      {
+        "id": "12345678-1234-4234-8234-123456789012",
+        "status": "pending",
+        "createdAt": "2026-10-23T00:00:00.000Z",
+        "updatedAt": "2026-10-23T00:00:00.000Z",
+        "title": "固定视频",
+        "bvid": "BV1234567890",
+        "ownerName": "测试",
+        "coverUrl": "",
+        "sourceUrl": "https://www.bilibili.com/video/BV1234567890",
+        "partLabel": "P1 · 固定分P",
+        "scope": "clip",
+        "outputKind": "video",
+        "qualityLabel": "1080P · ?×? · avc1 · 8 kbps",
+        "audioLabel": "AAC · 1 kbps",
+        "subtitleLabel": "中文",
+        "rangeLabel": "8.0s - 12.0s",
+        "outputDirectory": "/fixture/output",
+        "outputFilename": "固定视频",
+        "workspaceRoot": "/fixture/cache/tasks",
+        "outputExtension": "mp4",
+        "estimatedBytes": 1067.9,
+        "progress": {
+          "stage": "preparing",
+          "message": "等待下载"
+        },
+        "recipe": {
+          "version": 3,
+          "bvid": "BV1234567890",
+          "cid": 1,
+          "page": 1,
+          "scope": "clip",
+          "outputKind": "video",
+          "qualityId": 80,
+          "videoTrackKey": "80:h264:avc1:8000:::",
+          "audioId": 30280,
+          "audioTrackKey": "30280:aac:mp4a:800:::",
+          "subtitleId": "1",
+          "subtitleLanguage": "zh-CN",
+          "range": {
+            "startSeconds": 8.006,
+            "endSeconds": 12.015
+          },
+          "outputDirectory": "/fixture/output",
+          "outputFilename": "固定视频",
+          "workspaceRoot": "/fixture/cache/tasks"
+        }
+      }
+    ],
+    "cliCard": {
+      "version": 1,
+      "origin": "cli",
+      "id": "12345678-1234-4234-8234-123456789012",
+      "batchId": null,
+      "status": "paused",
+      "createdAt": "2026-10-23T00:00:00.000Z",
+      "updatedAt": "2026-10-23T00:00:00.000Z",
+      "heartbeatAt": "2026-10-23T00:00:00.000Z",
+      "title": "固定视频",
+      "bvid": "BV1234567890",
+      "page": 1,
+      "command": "asoul-cut-cli export BV1234567890",
+      "progress": {
+        "stage": "preparing",
+        "message": "等待下载"
+      },
+      "error": null,
+      "result": null,
+      "recipe": {
+        "version": 3,
+        "bvid": "BV1234567890",
+        "cid": 1,
+        "page": 1,
+        "scope": "clip",
+        "outputKind": "video",
+        "qualityId": 80,
+        "videoTrackKey": "80:h264:avc1:8000:::",
+        "audioId": 30280,
+        "audioTrackKey": "30280:aac:mp4a:800:::",
+        "subtitleId": "1",
+        "subtitleLanguage": "zh-CN",
+        "range": {
+          "startSeconds": 8.006,
+          "endSeconds": 12.015
+        },
+        "outputDirectory": "/fixture/output",
+        "outputFilename": "固定视频",
+        "workspaceRoot": "/fixture/cache/tasks/cli"
+      }
+    },
+    "batch": {
+      "version": 1,
+      "batchId": "87654321-1234-4234-8234-123456789012",
+      "createdAt": "2026-10-23T00:00:00.000Z",
+      "entries": [
+        {
+          "index": 1,
+          "id": "12345678-1234-4234-8234-123456789012"
+        }
+      ],
+      "specs": {
+        "1": {
+          "bvid": "BV1234567890",
+          "page": 1,
+          "kind": "video",
+          "scope": "full",
+          "videoCodec": "h264",
+          "audioCodec": "aac",
+          "allowFallback": true
+        }
+      }
+    }
+  },
+  "cli": [
+    {
+      "args": [],
+      "result": {
+        "kind": "help"
+      }
+    },
+    {
+      "args": [
+        "-h"
+      ],
+      "result": {
+        "kind": "help"
+      }
+    },
+    {
+      "args": [
+        "--help"
+      ],
+      "result": {
+        "kind": "help"
+      }
+    },
+    {
+      "args": [
+        "-v"
+      ],
+      "result": {
+        "kind": "version"
+      }
+    },
+    {
+      "args": [
+        "--version"
+      ],
+      "result": {
+        "kind": "version"
+      }
+    },
+    {
+      "args": [
+        "auth",
+        "status",
+        "--json"
+      ],
+      "result": {
+        "kind": "auth",
+        "sub": "status",
+        "json": true,
+        "acceptDisclaimer": false,
+        "force": false
+      }
+    },
+    {
+      "args": [
+        "auth",
+        "login",
+        "--json",
+        "--force",
+        "--qr-file",
+        "a b.png"
+      ],
+      "result": {
+        "kind": "auth",
+        "sub": "login",
+        "json": true,
+        "acceptDisclaimer": false,
+        "qrFile": "a b.png",
+        "force": true
+      }
+    },
+    {
+      "args": [
+        "auth",
+        "logout",
+        "--json"
+      ],
+      "result": {
+        "kind": "auth",
+        "sub": "logout",
+        "json": true,
+        "acceptDisclaimer": false,
+        "force": false
+      }
+    },
+    {
+      "args": [
+        "resolve",
+        "BV1234567890",
+        "-P",
+        "2",
+        "--all-parts",
+        "--boundaries",
+        "--allow-anonymous",
+        "--json"
+      ],
+      "result": {
+        "kind": "resolve",
+        "source": "BV1234567890",
+        "page": 2,
+        "allParts": true,
+        "boundaries": true,
+        "json": true,
+        "acceptDisclaimer": false,
+        "allowAnonymous": true
+      }
+    },
+    {
+      "args": [
+        "export",
+        "BV1234567890",
+        "--clip",
+        "--start",
+        "00:10",
+        "--end",
+        "20",
+        "--json-events"
+      ],
+      "result": {
+        "kind": "export",
+        "source": "BV1234567890",
+        "outputKind": "video",
+        "scope": "clip",
+        "start": "00:10",
+        "end": "20",
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "allowFallback": true,
+        "withSubtitle": false,
+        "withDanmaku": false,
+        "danmakuHistory": false,
+        "strictBoundaries": false,
+        "acceptDisclaimer": false,
+        "jsonEvents": true
+      }
+    },
+    {
+      "args": [
+        "export",
+        "--recipe-file",
+        "a b.json"
+      ],
+      "result": {
+        "kind": "export",
+        "recipeFile": "a b.json",
+        "outputKind": "video",
+        "scope": "full",
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "allowFallback": true,
+        "withSubtitle": false,
+        "withDanmaku": false,
+        "danmakuHistory": false,
+        "strictBoundaries": false,
+        "acceptDisclaimer": false,
+        "jsonEvents": false
+      }
+    },
+    {
+      "args": [
+        "export",
+        "--resume",
+        "12345678-1234-1234-1234-123456789012"
+      ],
+      "result": {
+        "kind": "export",
+        "outputKind": "video",
+        "scope": "full",
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "allowFallback": true,
+        "withSubtitle": false,
+        "withDanmaku": false,
+        "danmakuHistory": false,
+        "strictBoundaries": false,
+        "acceptDisclaimer": false,
+        "jsonEvents": false,
+        "resume": "12345678-1234-1234-1234-123456789012"
+      }
+    },
+    {
+      "args": [
+        "export",
+        "--resume-batch",
+        "12345678-1234-1234-1234-123456789012"
+      ],
+      "result": {
+        "kind": "export",
+        "outputKind": "video",
+        "scope": "full",
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "allowFallback": true,
+        "withSubtitle": false,
+        "withDanmaku": false,
+        "danmakuHistory": false,
+        "strictBoundaries": false,
+        "acceptDisclaimer": false,
+        "jsonEvents": false,
+        "resumeBatch": "12345678-1234-1234-1234-123456789012"
+      }
+    },
+    {
+      "args": [
+        "tasks",
+        "list",
+        "--status",
+        "paused",
+        "--page",
+        "2",
+        "--limit",
+        "5",
+        "--json"
+      ],
+      "result": {
+        "kind": "tasks",
+        "sub": "list",
+        "json": true,
+        "includeOutput": false,
+        "acceptDisclaimer": false,
+        "status": "paused",
+        "limit": 5,
+        "page": 2,
+        "ids": []
+      }
+    },
+    {
+      "args": [
+        "tasks",
+        "rm",
+        "12345678-1234-1234-1234-123456789012",
+        "--json",
+        "--include-output"
+      ],
+      "result": {
+        "kind": "tasks",
+        "sub": "rm",
+        "json": true,
+        "includeOutput": true,
+        "acceptDisclaimer": false,
+        "ids": [
+          "12345678-1234-1234-1234-123456789012"
+        ]
+      }
+    },
+    {
+      "args": [
+        "tasks",
+        "clean",
+        "--json"
+      ],
+      "result": {
+        "kind": "tasks",
+        "sub": "clean",
+        "json": true,
+        "includeOutput": false,
+        "acceptDisclaimer": false,
+        "ids": []
+      }
+    },
+    {
+      "args": [
+        "auth",
+        "status",
+        "--help"
+      ],
+      "error": "未知参数：--help",
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "export",
+        "--help"
+      ],
+      "result": {
+        "kind": "help"
+      }
+    },
+    {
+      "args": [
+        "unknown",
+        "--json"
+      ],
+      "error": "未知命令：unknown",
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "tasks",
+        "list",
+        "--limit",
+        "501"
+      ],
+      "error": "--limit 取值范围为 1-500",
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "export",
+        "BV1234567890",
+        "--full",
+        "--clip"
+      ],
+      "error": "--full 与 --clip 不能同时指定",
+      "exitCode": 2
+    }
+  ],
+  "help": "asoul-cut-cli 0.2.1 — A-SOUL Cut 无头命令行\n\n用法:\n  asoul-cut-cli auth login\n  asoul-cut-cli auth status\n  asoul-cut-cli resolve <BV号|视频URL> [选项]\n  asoul-cut-cli export <BV号|视频URL> [选项]\n  asoul-cut-cli export --recipe-file <plan.json>\n  asoul-cut-cli export --resume <任务ID>\n  asoul-cut-cli export --resume-batch <批次ID>\n  asoul-cut-cli tasks list\n  asoul-cut-cli tasks rm <任务ID>...\n  asoul-cut-cli tasks clean\n\nauth:\n  auth login            终端显示二维码，扫码登录（与桌面应用共享凭据）\n      --force           先退出当前账号再扫码（更换账号）\n      --qr-file <path>  同时把二维码保存为 PNG\n  auth status           查看登录状态（未登录退出码 3）\n  auth logout           退出登录（清除系统凭据库中的凭据，幂等）\n\nresolve 选项:\n  -P, --page <N>          指定分 P（默认链接中的 p 或第 1P）\n      --all-parts         解析全部分 P 的轨道清单与 recipe 骨架\n      --boundaries        附带选中视频轨的 sidx 切片边界时间\n      --allow-anonymous   允许匿名解析（信息不全：通常最高 480P、字幕可能缺失）\n      --json              机器可读 JSON（stdout）\n\nexport 选项:\n  -P, --page <N>            指定分 P\n  -k, --kind <kind>         video | audio | subtitle（默认 video）\n      --full                整段导出（默认）\n      --clip                切片导出\n      --start <time>        切片开始（SS / MM:SS / HH:MM:SS）\n      --end <time>          切片结束\n      --quality <qn>        指定画质 qn（如 80/112/120）\n      --height-max <h>      2160 | 1080 | 720 | 480 | 360\n      --video-codec <c>     h264 | hevc | av1（默认 h264，可回退）\n      --audio-codec <c>     aac | flac | ec3（默认 aac，可回退）\n      --no-fallback         画质/编码/音质不满足偏好时直接失败\n      --subtitle-id <id>    字幕轨道 id\n      --subtitle-lang <lan> 字幕语言（如 zh-CN）\n      --with-subtitle       video/audio 导出后顺带导出同名 SRT 字幕\n      --with-danmaku        video/audio 导出后顺带导出弹幕（XML + ASS）\n      --danmaku-history     弹幕包含历史月份（必须与 --with-danmaku 同用，较慢）\n      --out <dir>           输出目录（默认 下载/A-SOUL Cut 或设置中的目录）\n      --name <文件名>       输出文件名（不含扩展名）\n      --strict-boundaries   视频切片时间不吸附，未落在边界直接报错\n      --json-events         stderr 输出 NDJSON 进度事件，stdout 输出结果 JSON\n      --accept-disclaimer   本次同时确认软件声明并落盘\n      --recipe-file <file>  从配方文件执行（单对象或数组，字段 camelCase）\n      --resume <任务ID>     续传单任务（Ctrl+C 后从检查点继续）\n      --resume-batch <批次ID> 续跑整批，已完成项自动跳过\n\ntasks（管理命令行任务卡片，不影响桌面应用内任务）:\n  tasks list [--status <s>] [--page <N>] [--limit <N>] [--json]\n                            查看任务（默认最近 100 条，上限 500）\n  tasks rm <ID>... [--include-output]\n                            删除卡片与临时文件；--include-output 同时删除成品\n  tasks clean [--include-output]\n                            清理全部非运行中卡片（运行中任务自动跳过）\n\n通用:\n  -h, --help        显示本帮助\n      --version     显示版本\n\n说明: 默认需登录后使用；未登录时只能获取低清晰度且字幕可能缺失，\n      可获取的最高画质/音质与账号权限（大会员等）有关。\n      运行中按 Ctrl+C 会保存断点，随后用 --resume 续传；任务仍在运行时\n      续传/删除会被拒绝（退出码 6）。\n退出码: 0 成功 · 1 通用失败 · 2 参数错误 · 3 未登录 · 4 网络/限流 · 5 媒体处理 ·\n        6 任务忙/状态冲突 · 130 取消\n",
+  "version": "asoul-cut-cli 0.2.1"
+}

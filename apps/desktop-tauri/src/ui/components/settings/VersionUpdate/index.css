@@ -1,0 +1,159 @@
+/* VersionUpdate 私有样式：设置页"版本更新"区块与更新通知弹窗。
+   由 VersionUpdate/index.tsx 与 UpdateNoticeDialog.tsx 共用。 */
+
+/* 卡片留白与另外两个设置卡片（.settings-view 18px/20px）对齐。 */
+.version-update {
+  padding: 18px 20px;
+}
+.version-update-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.version-update-head h3,
+.version-update-head p {
+  margin: 0;
+}
+.version-update-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.version-update-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 新版本胶囊（红/绿点缀，不使用渐变） */
+.version-pill {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  color: #a43c3c;
+  font-size: 11px;
+  font-weight: 600;
+  background: #faeceb;
+  border: 1px solid #eccbc8;
+  border-radius: 999px;
+}
+.version-pill.is-latest {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--line);
+}
+
+.version-meta {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+.version-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.version-meta-row .version-meta-label {
+  flex: 0 0 64px;
+  color: var(--muted);
+}
+.version-meta-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
+.release-notes {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--tint);
+  border-radius: 9px;
+}
+.release-notes p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.release-notes ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.release-notes li {
+  line-height: 1.8;
+  font-size: 12px;
+}
+
+.version-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.version-check-status {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.version-check-status[data-kind='error'] {
+  color: #ad433b;
+}
+.version-check-status[data-kind='latest'] {
+  color: var(--accent);
+}
+.version-sha {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+/* ---- 更新通知弹窗 ---- */
+.update-notice {
+  width: min(460px, 100%);
+  padding: 24px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 18%);
+}
+.update-notice-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.update-notice-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+.update-notice-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.mandatory-tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  background: #a43c3c;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.update-notice .release-notes {
+  margin: 16px 0;
+}
+.update-notice-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.update-notice-footer .primary-button {
+  min-width: 104px;
+}

@@ -1,0 +1,479 @@
+/* TaskCenter 私有样式：list-toolbar/segmented-control/selection-*、
+   task-*、status-badge、task-progress（由 TaskCenter/index.tsx 引入；
+   app.css 基础规则在前，desktop-next.css 覆盖在后，媒体查询沉底） */
+
+/* ---- app.css 基础规则 ---- */
+.status-badge {
+  justify-self: start;
+  padding: 2px 6px;
+  color: #46524e;
+  background: #e8eceb;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.task-output {
+  overflow: hidden;
+  color: #27332f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.segmented-control {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d4dcda;
+  border-radius: 6px;
+}
+.segmented-control button {
+  display: inline-flex;
+  min-width: 84px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: #57635f;
+  background: #ffffff;
+  border: 0;
+  border-right: 1px solid #d4dcda;
+  cursor: pointer;
+}
+.segmented-control button:last-child {
+  border-right: 0;
+}
+.segmented-control button.active {
+  color: #155c4a;
+  font-weight: 700;
+  background: #e3eee9;
+}
+.segmented-control button span {
+  color: #78837f;
+  font-size: 10px;
+}
+.task-list {
+  margin-top: 16px;
+  border-top: 1px solid #dfe5e3;
+}
+.task-row {
+  display: grid;
+  grid-template-columns: 28px 96px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #e7ebe9;
+}
+.task-cover {
+  display: block;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #e8eceb;
+  border-radius: 5px;
+}
+.task-status {
+  padding-top: 2px;
+  color: #7a8581;
+}
+.task-status.running,
+.task-status.completed {
+  color: #23775d;
+}
+.task-status.paused {
+  color: #8a6818;
+}
+.task-status.failed {
+  color: #9a3b36;
+}
+.task-main {
+  min-width: 0;
+}
+.task-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.task-title-row strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-kind-badge {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  color: #5d470f;
+  background: #f4e7bf;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.task-kind-badge.media {
+  color: #155c4a;
+  background: #dfece7;
+}
+.status-badge.running {
+  color: #145442;
+  background: #dcefe8;
+}
+.status-badge.completed {
+  color: #205e45;
+  background: #dcefe3;
+}
+.status-badge.paused {
+  color: #745713;
+  background: #f3e8c5;
+}
+.status-badge.failed {
+  color: #7c302c;
+  background: #f5dfdc;
+}
+.task-main > p {
+  margin: 5px 0 0;
+  color: #65716d;
+  font-size: 12px;
+}
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 9px;
+  color: #50605b;
+  font-size: 11px;
+}
+.task-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 11px;
+}
+.task-progress-bar {
+  height: 5px;
+  overflow: hidden;
+  background: #e1e7e4;
+  border-radius: 3px;
+}
+.task-progress-bar span {
+  display: block;
+  height: 100%;
+  background: #2a8068;
+  transition: width 180ms ease;
+}
+.task-progress-bar span.indeterminate {
+  width: 36%;
+  animation: task-progress 1.2s ease-in-out infinite alternate;
+}
+.task-progress small {
+  color: #687470;
+}
+.task-error {
+  color: #963c35 !important;
+}
+.task-output {
+  margin-top: 9px !important;
+}
+.task-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.task-row {
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), var(--surface-alpha));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.task-center {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.view-tasks .task-center {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.view-tasks .draft-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+}
+.draft-content > .spin-overlay svg {
+  color: var(--accent);
+}
+.view-tasks .draft-list,
+.view-tasks .task-list {
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  overflow-y: auto;
+  padding-bottom: 2px;
+}
+.view-tasks .empty-state {
+  flex: 1;
+}
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.toolbar-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+/* 工具栏内嵌搜索：常态透明无边框，focus 以浅色底反馈（替代边框+柔光环） */
+.toolbar-side > .ui-input {
+  max-width: 150px;
+  font-size: 11px;
+}
+.toolbar-side > .ui-input,
+.toolbar-side > .ui-input:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+}
+.toolbar-side > .ui-input:focus-visible {
+  border-color: transparent !important;
+  background: var(--tint) !important;
+  box-shadow: none !important;
+}
+.segmented-control {
+  border: 0;
+  border-radius: 0;
+  gap: 25px;
+}
+.segmented-control button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-width: 0;
+  height: 42px;
+  padding: 0 0 12px;
+  font-size: 12px;
+}
+.segmented-control button.active {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.segmented-control button span {
+  color: var(--muted);
+}
+.selection-bar {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.selection-bar label {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.selection-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.selection-actions .primary-button {
+  min-height: 30px;
+  padding: 5px 12px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+.task-list {
+  display: grid;
+  gap: 10px;
+  border: 0;
+  margin-top: 0;
+}
+.task-row {
+  padding: 16px;
+  margin-top: 10px;
+  grid-template-columns: 22px 86px minmax(0, 1fr) auto;
+}
+.task-cover {
+  width: 86px;
+  background: var(--tint);
+}
+.task-title-row strong {
+  font-size: 12px;
+}
+.task-title-row {
+  flex-wrap: wrap;
+}
+.task-main > p,
+.task-meta,
+.task-progress small,
+.task-output,
+.task-command {
+  color: var(--muted);
+}
+/* CLI 卡片：建卡时冻结的完整执行命令，所有状态一行展示，点击复制 */
+.task-command {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.task-command:hover {
+  color: var(--ink);
+}
+.task-command code {
+  font-family: inherit;
+}
+.task-command:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* 主产物之外的附带产物（srt/xml/ass）：比成品路径更弱一级 */
+.task-companion-output {
+  margin-top: 2px;
+}
+.task-companion-output p {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  opacity: 0.85;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-companion-warning {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.task-meta {
+  font-size: 10px;
+}
+/* 操作按钮按固定顺序排列，缺失项不占位；不换行，整体贴右。 */
+.task-actions {
+  flex-wrap: nowrap;
+}
+.task-kind-badge,
+.task-kind-badge.media,
+.status-badge {
+  color: var(--accent);
+  background: var(--tint);
+}
+.task-progress-bar {
+  background: var(--line);
+}
+.task-progress-bar span {
+  background: var(--accent-strong);
+}
+.task-status.running,
+.task-status.completed {
+  color: var(--accent);
+}
+[data-theme-mode='dark'] .task-error {
+  color: #ffb3a9 !important;
+}
+
+@media (max-width: 760px) {
+  .task-row {
+    grid-template-columns: 24px 88px minmax(0, 1fr);
+  }
+  .task-cover {
+    width: 88px;
+  }
+  .task-actions {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .segmented-control button {
+    min-width: 76px;
+  }
+}
+
+/* ---- CLI 卡片（无头命令行任务，只读合并展示） ---- */
+.cli-task-row {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+}
+.task-kind-badge.cli-badge {
+  color: #3a3f6e;
+  background: #e1e3f5;
+}
+/* 主产物附带的字幕/弹幕徽章（蓝=字幕 SRT，紫=弹幕 XML+ASS） */
+.task-kind-badge.companion-subtitle {
+  color: #2f4b7c;
+  background: #dfe7f6;
+}
+.task-kind-badge.companion-danmaku {
+  color: #7a3a7c;
+  background: #f1e0f6;
+}
+[data-theme-mode='dark'] .task-kind-badge.companion-subtitle {
+  color: #a8c2f2;
+  background: #263450;
+}
+[data-theme-mode='dark'] .task-kind-badge.companion-danmaku {
+  color: #d9a6e4;
+  background: #3f2846;
+}
+.icon-button.is-static {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  opacity: 0.75;
+  border: 0;
+  background: transparent;
+}
+/* 静态指示图标不可点，不跟随幽灵按钮的 hover 底色 */
+.icon-button.is-static:hover {
+  background: transparent;
+}
+.cli-tasks-warning {
+  margin: 10px 4px;
+  color: #963c35;
+  font-size: 12px;
+}
+.cli-load-more {
+  margin: 12px auto 4px;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .cli-task-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .cli-task-row .task-actions {
+    grid-column: 2;
+  }
+}

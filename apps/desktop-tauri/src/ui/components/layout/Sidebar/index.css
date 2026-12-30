@@ -1,0 +1,386 @@
+/* Sidebar 私有样式：app-shell/app-layout/content-backdrop/workspace 应用骨架、
+   sidebar 系列（add-primary/nav-label/mascot/sidebar-auth 等；由 Sidebar/index.tsx 引入；
+   app.css 基础规则在前，desktop-next.css 覆盖在后，媒体查询沉底） */
+
+/* ---- app.css 基础规则 ---- */
+.app-shell {
+  min-height: 100vh;
+}
+.app-layout {
+  display: grid;
+  min-height: calc(100vh - 64px);
+  grid-template-columns: 184px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky;
+  top: 64px;
+  display: flex;
+  height: calc(100vh - 64px);
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 12px;
+  background: #f8faf9;
+  border-right: 1px solid #d8dfdc;
+}
+.sidebar button {
+  display: grid;
+  width: 100%;
+  min-height: 42px;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  color: #4b5854;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.sidebar button:hover {
+  background: #edf2f0;
+}
+.sidebar button:disabled {
+  color: #a7b0ad;
+  cursor: not-allowed;
+  background: transparent;
+}
+.sidebar button.active {
+  color: #155c4a;
+  font-weight: 700;
+  background: #dfece7;
+}
+.sidebar button small {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  place-items: center;
+  color: #ffffff;
+  font-size: 10px;
+  background: #a43c3c;
+  border-radius: 10px;
+}
+/* 新版本红点：绝对定位于导航按钮右上角，不占布局格 */
+.sidebar button {
+  position: relative;
+}
+.nav-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  background: #d84f4f;
+  border: 1.5px solid var(--sidebar);
+  border-radius: 50%;
+}
+.workspace {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.app-shell {
+  height: 100vh;
+  min-height: 0;
+  min-width: 960px;
+  display: flex;
+  flex-direction: column;
+  /* 背景图层挂在应用根节点，才能按“背景范围”覆盖到顶栏（顶栏是 app-layout 的兄弟节点）。 */
+  position: relative;
+  isolation: isolate;
+  /* 侧栏宽度提升到共同父级：标题栏（app-layout 的兄弟节点）需要用它把
+     底部分割线从侧栏右缘开始画，保证标题栏与侧栏连接处不出现分界线。 */
+  --sidebar-width: 194px;
+}
+.app-layout {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+.content-backdrop {
+  position: absolute;
+  /* 顶栏 40px 与 Rust TITLEBAR_HEIGHT_DIP、TitleBar/index.css 同步；原生帧无自绘顶栏时贴顶。 */
+  inset: 40px 0 0 var(--sidebar-width);
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--art);
+  background-size: var(--art-fit);
+  background-repeat: no-repeat;
+  background-position: var(--art-position) center;
+  opacity: var(--art-opacity);
+  filter: blur(var(--art-blur));
+}
+.frame-native .content-backdrop {
+  top: 0;
+}
+.content-backdrop:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--canvas),
+    color-mix(in srgb, var(--canvas) 30%, transparent) 180px,
+    transparent 55%
+  );
+}
+/* 覆盖整窗：不用顶部渐变压层（会留下一条白色蒙层），改为内容区均匀半透明
+   canvas 底，密度由「内容区压层」滑杆控制；顶栏/侧栏不受影响。 */
+[data-background-scope='window'] .content-backdrop:after {
+  top: 40px;
+  left: var(--sidebar-width);
+  background: color-mix(
+    in srgb,
+    var(--canvas) var(--content-veil),
+    transparent
+  );
+}
+.frame-native [data-background-scope='window'] .content-backdrop:after {
+  top: 0;
+}
+[data-background-scope='workspace'] .content-backdrop {
+  left: 0;
+}
+[data-background-scope='window'] .content-backdrop {
+  top: 0;
+  left: 0;
+}
+/* 跟随桌面：窗口背衬由系统合成器提供（可调浓度的 Acrylic），html/body 必须
+   透明，否则 canvas 会把壁纸整个盖住；插画与压层都停用，整窗只透出桌面。 */
+html[data-background-scope='desktop'],
+html[data-background-scope='desktop'] body {
+  background: transparent;
+}
+[data-background-scope='desktop'] .content-backdrop {
+  top: 0;
+  left: 0;
+  background-image: none;
+  filter: none;
+  opacity: 1;
+}
+[data-background-scope='desktop'] .content-backdrop:after {
+  display: none;
+}
+.sidebar {
+  position: relative;
+  top: auto;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 28px 17px 12px;
+  background: var(--sidebar);
+  /* 侧栏与内容区之间不画分界线，背景连续。 */
+  border-right: 0;
+  overflow: auto;
+}
+[data-background-scope='workspace'] .sidebar,
+[data-background-scope='window'] .sidebar {
+  background: color-mix(
+    in srgb,
+    var(--sidebar) var(--sidebar-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--sidebar-blur));
+  -webkit-backdrop-filter: blur(var(--sidebar-blur));
+}
+/* 跟随桌面时侧栏完全透出系统背衬，不再叠 CSS 模糊（避免二次模糊发灰）。 */
+[data-background-scope='desktop'] .sidebar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sidebar button {
+  flex-shrink: 0;
+  min-height: 43px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 0 10px;
+}
+.sidebar button:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+.sidebar button.active {
+  color: var(--accent);
+  background: rgba(var(--surface-rgb), 0.8);
+  box-shadow: 0 2px 7px #00000004;
+}
+.sidebar button small {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 500;
+  border-radius: 4px;
+}
+.sidebar button.add-primary {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 12px #0000000a;
+}
+.add-primary kbd {
+  font: 9px inherit;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.nav-label {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 22px 10px 8px;
+  letter-spacing: 1px;
+}
+.sidebar-scene {
+  position: relative;
+  min-height: 100px;
+  height: 250px;
+  flex: 1;
+  margin-top: 20px;
+  pointer-events: none;
+}
+.mascot {
+  position: absolute;
+  inset: 0;
+  background-image: var(--mascot);
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 7px 6px #0000000c);
+}
+.sidebar-auth {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.sidebar-auth-user {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sidebar-auth-avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* 头像加载失败/未取到时保留一个与分割线同色的圆底，避免出现碎图边框。 */
+  background: var(--tint);
+}
+.sidebar-auth-name {
+  /* 昵称可收缩：头像/大会员图标固定不挤压，名称占剩余宽度并单行省略；
+     极长昵称（含无空格英文）也不会顶出侧栏。完整昵称见外层 title。 */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sidebar-auth-vip {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.sidebar .sidebar-login-button {
+  font-size: 12px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.sidebar .sidebar-auth-logout {
+  display: inline-flex;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  grid-template-columns: none;
+}
+.workspace {
+  width: 100%;
+  max-width: none;
+  overflow: auto;
+  margin: 0;
+  padding: 18px 24px 24px;
+  background: transparent;
+}
+.workspace > .view-stack {
+  max-width: 1090px;
+  margin: 0 auto;
+}
+.workspace > .view-tasks {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: sticky;
+    z-index: 9;
+    top: 64px;
+    height: auto;
+    flex-direction: row;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid #d8dfdc;
+  }
+  .sidebar button {
+    min-width: 128px;
+  }
+  .workspace {
+    padding: 14px;
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-background-scope='workspace'] .sidebar,
+  [data-background-scope='window'] .sidebar {
+    background: var(--sidebar);
+  }
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    --sidebar-width: 170px;
+  }
+  .sidebar {
+    padding: 25px 12px 10px;
+  }
+  .workspace {
+    padding: 28px 23px 23px;
+  }
+  .add-primary kbd {
+    display: none;
+  }
+}
+
+@media (max-height: 700px) {
+  .sidebar-scene {
+    min-height: 70px;
+  }
+  .workspace {
+    padding-top: 22px;
+  }
+}

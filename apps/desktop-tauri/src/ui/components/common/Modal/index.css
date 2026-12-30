@@ -1,0 +1,22 @@
+/* Modal 只提供标准头部样式；backdrop 复用 shared.css 的 .modal-backdrop
+   （fixed 全屏、z-20、暗色遮罩与模糊已统一）。弹窗外观（宽/圆角/内边距/
+   阴影/布局）由各弹窗自身类负责，本文件不带对话框外观，保证视觉零变化。 */
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.modal-header h2,
+.modal-header p {
+  margin: 0;
+}
+.modal-header h2 {
+  font-size: 17px;
+  line-height: 24px;
+}
+.modal-header p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}

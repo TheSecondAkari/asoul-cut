@@ -1,0 +1,19 @@
+{
+  "preset": "ava",
+  "mode": "light",
+  "art": 100,
+  "veil": 0,
+  "glass": 42,
+  "surface": 70,
+  "radius": 14,
+  "blur": 0,
+  "position": 68,
+  "sidebarOpacity": 10,
+  "sidebarBlur": 6,
+  "titlebarOpacity": 0,
+  "titlebarBlur": 0,
+  "mascot": true,
+  "motion": true,
+  "fit": "cover",
+  "scope": "window"
+}

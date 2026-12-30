@@ -1,0 +1,38 @@
+/* Spin 包裹模式：容器建立定位上下文，蒙层覆盖整块内容。 */
+.spin-container {
+  position: relative;
+}
+/* 加载态内容不可交互（蒙层本身负责视觉与拦截）。 */
+.spin-container.is-spinning {
+  min-height: 0;
+}
+
+/* 浅蒙层：72% 表面色 + 轻微背景模糊，内容隐约可见。 */
+.spin-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  gap: 8px;
+  place-content: center;
+  justify-items: center;
+  padding: 12px;
+  color: var(--muted);
+  /* --surface-rgb 为逗号分隔三元组，须用 rgba() 老语法（不可与 / 混用） */
+  background: rgba(var(--surface-rgb), 0.72);
+  border-radius: inherit;
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  cursor: wait;
+}
+.spin-overlay--fixed {
+  position: fixed;
+  z-index: 1100;
+  border-radius: 0;
+}
+.spin-tip {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}

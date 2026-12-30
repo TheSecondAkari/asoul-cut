@@ -1,0 +1,53 @@
+/* Popover 浮层基础样式：surface 卡片质感、阴影、z 层级（高于模态 z-20）。
+   上层组件可通过 popupClassName 覆盖（如 tooltip-popconfirm）。 */
+.popover-trigger {
+  display: inline-flex;
+}
+.popover-popup {
+  position: fixed;
+  z-index: 1200;
+  max-width: 300px;
+  padding: 10px 12px;
+  color: var(--ink);
+  /* --surface-rgb 为逗号分隔三元组，须用 rgba() 老语法（不可与 / 混用） */
+  background: rgba(var(--surface-rgb), 0.98);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%), 0 8px 28px rgb(0 0 0 / 14%);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+/* --arrow-pos 是箭头"中心"相对浮层边缘的坐标（JS 按触发器中心算出），
+   而 left/top 定位的是 10px 方块的左/上缘，故统一回退半个箭头宽。 */
+.popover-popup.is-top .popover-arrow {
+  bottom: -6px;
+  left: calc(var(--arrow-pos, 50%) - 5px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.popover-popup.is-bottom .popover-arrow {
+  top: -6px;
+  left: calc(var(--arrow-pos, 50%) - 5px);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.popover-popup.is-left .popover-arrow {
+  right: -6px;
+  top: calc(var(--arrow-pos, 50%) - 5px);
+  border-right: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.popover-popup.is-right .popover-arrow {
+  left: -6px;
+  top: calc(var(--arrow-pos, 50%) - 5px);
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}

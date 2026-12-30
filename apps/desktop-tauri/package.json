@@ -1,0 +1,33 @@
+{
+  "name": "asoul-cut-desktop",
+  "version": "0.3.12",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "node ../../tooling/scripts/tauri/package.cjs",
+    "build:app": "node ../../tooling/scripts/tauri/package.cjs",
+    "release": "node ../../tooling/scripts/tauri/release.cjs",
+    "sync-version": "node ../../tooling/scripts/tauri/sync-version.cjs sync",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm run typecheck && pnpm run build:web && cargo check --manifest-path src-tauri/Cargo.toml --workspace && cargo clippy --manifest-path src-tauri/Cargo.toml --workspace --all-targets -- -D warnings && node ../../tooling/scripts/tauri/check.cjs --self-test && node ../../tooling/scripts/checks/check-docs.cjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.11.1",
+    "lucide-react": "0.468.0",
+    "qrcode": "1.5.4",
+    "react": "17.0.2",
+    "react-dom": "17.0.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.11.5",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "17.0.84",
+    "@types/react-dom": "17.0.26",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.7.2",
+    "vite": "5.4.11"
+  }
+}

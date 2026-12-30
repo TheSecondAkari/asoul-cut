@@ -1,0 +1,20 @@
+{
+  "preset": "glass",
+  "mode": "light",
+  "accent": "#4271bd",
+  "art": 35,
+  "veil": 62,
+  "glass": 5,
+  "surface": 70,
+  "radius": 12,
+  "blur": 0,
+  "position": 68,
+  "sidebarOpacity": 72,
+  "sidebarBlur": 12,
+  "titlebarOpacity": 72,
+  "titlebarBlur": 12,
+  "mascot": false,
+  "motion": false,
+  "fit": "cover",
+  "scope": "desktop"
+}

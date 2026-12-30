@@ -1,0 +1,41 @@
+.as_cut_history_wrapper {
+    background: white;
+    overflow: hidden;
+    position: absolute;
+    z-index: 1001;
+    padding-bottom: 16px;
+    top: -288px;
+    width: 288px;
+    left: 522px;
+    height: 256px;
+    border: 2px solid pink;
+    border-radius: 10px;
+    box-shadow: 0 0 2px 2px #c5c3c36b;
+}
+
+.as_cut_history_content {
+    width: 100%;
+    height: calc(100% - 20px);
+    overflow: auto;
+}
+
+.as_cut_history_content .arco-list-pagination {
+    margin: 8px 0;
+}
+
+.as_cut_history_content::-webkit-scrollbar {
+    margin: 12px 0;
+    width: 6px;
+}
+
+.as_cut_history_content::-webkit-scrollbar-thumb {
+    padding: 12px 0;
+    border-radius: 10px;
+    background: rgba(120, 120, 120, 0.354);
+}
+
+.as_cut_history_content::-webkit-scrollbar-track {
+    padding: 12px 0;
+    border-radius: 10;
+    background: rgba(0, 0, 0, 0.1);
+}

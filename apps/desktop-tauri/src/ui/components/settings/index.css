@@ -1,0 +1,70 @@
+/* 设置页专属样式：卡片密度、区块标题尺寸、质量偏好与 AI skill 区。
+   条目行模式（.settings-row/.settings-path）是跨页共享原语，在
+   styles/shared.css 维护；本文件只管设置页自身，调整不影响其他页面。 */
+
+/* ---- 卡片留白（小标题样式用全局 .section-heading） ---- */
+.settings-view {
+  padding: 18px 20px;
+}
+
+/* 各分组末行补底边封口，与首行顶线呼应。 */
+.settings-view > .settings-row:last-child,
+.advanced-body .settings-ai-skills > .settings-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---- 质量偏好表单 ---- */
+.quality-settings {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---- 附带字幕/弹幕默认 ---- */
+.companion-settings {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.companion-settings input[type='checkbox'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.companion-settings .settings-row p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---- 帮助与诊断 ---- */
+.diagnostics-entry {
+  padding: 18px 20px;
+}
+.diagnostics-entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.diagnostics-entry-head h3,
+.diagnostics-entry-head p {
+  margin: 0;
+}
+.diagnostics-entry-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.diagnostics-entry-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.diagnostics-entry-head .primary-button,
+.diagnostics-entry-head .secondary-button {
+  flex: 0 0 auto;
+}

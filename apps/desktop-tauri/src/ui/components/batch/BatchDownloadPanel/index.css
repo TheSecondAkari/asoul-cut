@@ -1,0 +1,134 @@
+/* BatchDownloadPanel 私有样式：batch-list、batch-video 系列、batch-parts、
+   batch-notice 等批量选择类（batch-toolbar 是跨组件共享类，在 styles/shared.css）；
+   由面板 index.tsx 引入；app.css 规则在前，desktop-next.css 覆盖在后，媒体查询沉底。 */
+
+/* ---- app.css 基础规则 ---- */
+.batch-list {
+  max-height: 440px;
+  overflow: auto;
+  border: 1px solid #e1e8e4;
+  border-radius: 10px;
+}
+.batch-video + .batch-video {
+  border-top: 1px solid #e1e8e4;
+}
+.batch-video-heading,
+.batch-parts label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+.batch-video-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+.batch-video-heading strong,
+.batch-video-heading small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.batch-video-heading small,
+.batch-parts small {
+  color: #6b7b74;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.batch-parts {
+  padding: 0 12px 10px 28px;
+  background: #f8faf9;
+}
+.batch-parts label {
+  padding: 8px;
+  cursor: pointer;
+}
+.batch-parts label > span:first-of-type {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.batch-notice {
+  color: #8a5a17;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+/* 搜索命中高亮：用 accent 透明底，暗色主题自动适配；<em> 用于分 P 匹配计数。 */
+.batch-video mark {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.batch-part-match-hint {
+  font-style: normal;
+  color: var(--accent);
+}
+.batch-empty {
+  margin: 0;
+  padding: 24px 12px;
+  color: #6b7b74;
+  font-size: 13px;
+  text-align: center;
+}
+.batch-notice {
+  background: #faf3e2;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.batch-list,
+.batch-video + .batch-video {
+  border-color: var(--line);
+}
+.batch-list {
+  max-height: 36vh;
+}
+.batch-parts {
+  background: rgba(var(--surface-rgb), 0.5);
+}
+.batch-video-heading strong {
+  font-size: 12px;
+}
+.batch-video-heading small,
+.batch-parts small {
+  color: var(--muted);
+}
+.batch-notice {
+  color: var(--ink);
+  background: var(--tint);
+}
+.batch-empty {
+  color: var(--muted);
+}
+/* 合集/多 P 的保存目录：默认取设置，可直接在弹窗内改到系统选择器授权目录。
+   路径单行省略，完整值放 title；与“处理所选”同排，窄窗口下随 toolbar 换行。 */
+.batch-output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--tint);
+}
+.batch-output-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.batch-output-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--ink);
+}
+.batch-output .secondary-button {
+  flex: none;
+}

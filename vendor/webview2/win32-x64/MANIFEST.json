@@ -1,0 +1,20 @@
+{
+  "tool": "webview2-bootstrapper",
+  "version": "evergreen",
+  "platformTriple": "win32-x64",
+  "source": {
+    "projectUrl": "https://developer.microsoft.com/microsoft-edge/webview2/",
+    "downloadUrl": "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+    "notes": "微软官方 Evergreen Bootstrapper 永久链接：同一链接的内容由微软持续更新，非固定版本。此处 vendoring 的是下载时点快照，files[].sha256 对应该快照；更新时重新下载并回填哈希。签名为 Microsoft Corporation 的 Authenticode。"
+  },
+  "usage": {
+    "notes": "平铺在 Windows 包根（不在 tools/ 内），不做启动编排：正常用户直双击主 exe 无感；仅缺失 WebView2 Runtime 的用户在看到错误后手动双击本安装器，按用户安装无需管理员，装完重新启动主程序。安装动作由用户主动发起。"
+  },
+  "files": [
+    {
+      "path": "MicrosoftEdgeWebview2Setup.exe",
+      "sha256": "81c01751c8cc385a5991abb104205d42ac70094350ee8fb9e8ea580b51bb9554",
+      "runtime": true
+    }
+  ]
+}

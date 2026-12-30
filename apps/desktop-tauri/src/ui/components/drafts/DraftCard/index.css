@@ -1,0 +1,287 @@
+/* DraftCard 私有样式：draft-*、part-badge/part-title、clip-options
+   （原 desktop-next.css 规则文本原样迁入，由 DraftCard/index.tsx 引入） */
+.draft-card {
+  position: relative;
+  /* 下方各行缩进：对齐封面左缘 = 卡片内边距 16 + 复选框 UA 外边距 4 + 宽 15 + 行间距 12 */
+  --draft-row-indent: 31px;
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), var(--surface-alpha));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* 关键帧未读取时整卡即读取入口（不设 overflow:hidden，避免裁掉时间选择弹层） */
+.draft-card--loadable {
+  cursor: pointer;
+}
+/* 禁用控件默认不派发点击事件，事件无法冒泡到卡片；
+   失效态下放行指针，让点击穿透到卡片统一触发重新读取（删除按钮此时为启用态，不受影响） */
+.draft-card--loadable button:disabled,
+.draft-card--loadable input:disabled,
+.draft-card--loadable select:disabled {
+  pointer-events: none;
+}
+/* 卡片读取遮罩：通用 Spin 蒙层的私有修饰，指示色改强调色、圆角贴合内容区 */
+.draft-loading-overlay {
+  border-radius: calc(var(--radius) - 3px);
+}
+.draft-loading-overlay svg {
+  color: var(--accent);
+}
+.draft-list {
+  display: grid;
+  gap: 10px;
+  border: 0;
+  margin-top: 0;
+}
+.draft-card {
+  padding: 15px 16px;
+  transition: border-color 0.15s;
+}
+.draft-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.draft-card:target {
+  outline: 2px solid var(--accent);
+}
+.draft-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.draft-top > input {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.draft-cover {
+  width: 86px;
+  height: 53px;
+  border-radius: 6px;
+  background: var(--tint);
+  object-fit: cover;
+  flex: none;
+}
+.draft-meta {
+  min-width: 0;
+  flex: 1;
+}
+.draft-meta h3 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.draft-meta p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.draft-meta small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.part-badge {
+  color: var(--accent);
+  background: var(--tint);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.draft-meta .part-title {
+  display: inline-block;
+  max-width: 260px;
+  vertical-align: bottom;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.draft-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 13px 0 0;
+  padding: 0 0 0 var(--draft-row-indent);
+  border: 0;
+  min-width: 0;
+}
+.draft-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--muted);
+  /* Select 改为内容宽后仍防匿名文本节点被压成单字列 */
+  white-space: nowrap;
+}
+/* 固定标签列宽：三行（轨道选项 / 文件 / 目录）右侧首个控件起点一致 */
+.draft-option-label {
+  flex: none;
+  width: 26px;
+}
+/* 卡片密度：Select 按内容自适应（原生 select 行为），不再吃满 label 宽度 */
+.draft-options .ui-select {
+  width: auto;
+  min-width: 96px;
+  max-width: 170px;
+}
+/* 提权到 .ui-select.is-sm(0,3,0) 之上，保持草稿卡 28px/11px 密度 */
+.draft-options .ui-select-trigger,
+.draft-options .ui-select.is-sm .ui-select-trigger {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11px;
+  background: var(--canvas);
+}
+.draft-size {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* 字幕/弹幕等附加导出项收进“更多”悬停浮层（白底、边框、阴影沿用 Popover 基础样式） */
+.draft-more-popup {
+  width: 300px;
+  padding: 12px 14px;
+}
+.draft-more {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.draft-companion-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.draft-companion-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink);
+}
+.draft-companion-row input[type='checkbox'] {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+/* 勾选后展开的语言下拉与文字同排，菜单由 getPopupContainer 挂进面板内部 */
+.draft-more .ui-select {
+  width: auto;
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 190px;
+}
+.draft-companion-empty {
+  color: var(--muted);
+  font-size: 10px;
+}
+.draft-companion-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+/* 文件名 / 保存目录：各占一行直接编辑，替代原“范围与输出设置”折叠区 */
+.draft-fields {
+  margin: 12px 0 0 var(--draft-row-indent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.draft-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.draft-field > span:first-child {
+  flex: none;
+  width: 26px;
+}
+/* 文件名小密度输入框：压过全局/Input 默认 36px 规格，focus 柔光统一走全局规则 */
+.draft-fields label.draft-field input.ui-input.draft-filename-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 44.2%;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--canvas);
+  border-radius: 6px;
+}
+.draft-field-ext {
+  flex: none;
+  font-size: 10px;
+  color: var(--muted);
+}
+.draft-field-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.draft-field-dir {
+  flex: none;
+  min-height: 0;
+  padding: 0;
+  font-size: 10px;
+  font-weight: 500;
+}
+.draft-error {
+  color: #ad433b;
+  margin: 10px 0 0 var(--draft-row-indent);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.clip-options {
+  margin: 12px 0 0 var(--draft-row-indent);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+  border: 0;
+}
+.clip-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.clip-options input {
+  width: 95px;
+  font-size: 11px;
+}
+/* 视频关键帧选择（Select searchable）：28px 小密度，宽度容下占位文案 */
+.clip-options .ui-select {
+  width: 96px;
+  min-width: 0;
+}
+.clip-options .ui-select-trigger,
+.clip-options .ui-select.is-sm .ui-select-trigger {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11px;
+  background: var(--canvas);
+}
+[data-theme-mode='dark'] .draft-error {
+  color: #ffb3a9 !important;
+}
+
+@media (max-width: 1080px) {
+  .draft-options {
+    gap: 8px;
+  }
+  .draft-options .ui-select {
+    max-width: 140px;
+  }
+}

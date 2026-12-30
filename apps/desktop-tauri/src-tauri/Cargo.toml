@@ -1,0 +1,76 @@
+[package]
+name = "asoul-cut"
+version = "0.3.12"
+description = "A-SOUL Cut desktop"
+authors = ["A-SOUL Cut"]
+edition = "2021"
+# std::fs::File::try_lock 提供双平台 OS 文件锁（1.89 起稳定），工程仍锁定 1.98.1。
+rust-version = "1.89"
+# GUI crate；独立 console CLI 位于 workspace 的 cli crate。
+default-run = "asoul-cut"
+
+[lib]
+name = "asoul_cut_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# 主程序仅 release 使用 Windows GUI 子系统。
+[[bin]]
+name = "asoul-cut"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[dependencies]
+asoul-cut-core = { path = "core" }
+serde = { version = "1.0.229", features = ["derive"] }
+tauri = { version = "=2.11.5", features = [] }
+tauri-plugin-window-state = "=2.4.1"
+serde_json = "=1.0.151"
+tokio = { version = "=1.53.1", features = ["fs", "io-util", "process", "sync", "time", "macros"] }
+uuid = { version = "=1.26.1", features = ["v4"] }
+url = "=2.5.8"
+rfd = { version = "=0.17.2", default-features = false }
+
+[workspace]
+members = ["core", "cli"]
+resolver = "2"
+
+# release 体积配置（Tauri 官方 App Size 推荐的落地）：
+# 2026-10-11 冷构建实测（Ultra 7 265K，含 Vite）：默认 16.22MB/73s →
+# thin+abort 8.96MB/76s；fat 仅再小 0.39MB 但耗时 117s，Mac CI ×10 计费不划算。
+# panic=abort 实测影响大：unwind 同档为 12.48MB/118s（着陆垫+展开表），
+# 且 Tauri 2.11.5 不 catch_unwind，命令 panic 只会让前端 Promise 挂起。
+# 业务错误一律走 Result 链；panic 视为需修复的 bug，fail fast。
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = "s"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.189"
+
+[target.'cfg(windows)'.dependencies]
+wry = "=0.55.1"
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_JobObjects",
+  "Win32_System_Console",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Environment",
+  "Win32_System_IO",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_Security",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging"
+] }

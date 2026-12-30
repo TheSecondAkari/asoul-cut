@@ -1,0 +1,393 @@
+/* 跨组件共享类：surface/section-heading/按钮外的通用容器等
+   由 app.css 与 desktop-next.css 归并而来，规则文本保持原样。 */
+
+/* ---- app.css 基础规则 ---- */
+.close-button {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #f8fbfa;
+  background: transparent;
+  border: 1px solid #577069;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.view-stack {
+  display: grid;
+  gap: 16px;
+}
+.surface {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d9dfdd;
+  border-radius: 8px;
+}
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.section-heading.compact {
+  margin-bottom: 12px;
+}
+.section-heading h2,
+.section-heading p {
+  margin: 0;
+}
+.section-heading h2 {
+  font-size: 18px;
+  line-height: 25px;
+}
+.section-heading p {
+  margin-top: 3px;
+  color: #697571;
+  font-size: 12px;
+  line-height: 18px;
+}
+.section-heading > svg {
+  color: #1f6f5b;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field > span {
+  color: #55615e;
+  font-size: 12px;
+  font-weight: 600;
+}
+/* 控件外观由 common/Input、common/Select 组件自身负责，这里只保证占满表单项宽度。 */
+.field .ui-input,
+.field .ui-select {
+  width: 100%;
+}
+.primary-button,
+.secondary-button,
+.danger-button,
+.text-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  /* 文案永不折行；在 flex 行里也不被相邻控件压缩（挤位时应溢出而非断字） */
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.primary-button,
+.secondary-button,
+.danger-button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+.primary-button {
+  min-width: 124px;
+  color: #ffffff;
+  background: #1f6f5b;
+}
+.primary-button:hover:not(:disabled) {
+  background: #185b4b;
+}
+.secondary-button {
+  color: #26332f;
+  background: #ffffff;
+  border-color: #cbd3d0;
+}
+.secondary-button:hover:not(:disabled) {
+  background: #f3f6f5;
+}
+.danger-button {
+  color: #ffffff;
+  background: #a43c3c;
+}
+.text-button {
+  padding: 5px 7px;
+  color: #50605b;
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+}
+.text-button:hover {
+  color: #8a2d2d;
+  background: #f7eeee;
+}
+.icon-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #43514d;
+  background: #ffffff;
+  border: 1px solid #d5ddda;
+}
+.error-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  color: #8a2d2d;
+  font-size: 13px;
+  background: #fff2f0;
+  border: 1px solid #efc5bf;
+  border-radius: 6px;
+}
+.empty-state {
+  display: grid;
+  min-height: 180px;
+  place-content: center;
+  justify-items: center;
+  color: #87928f;
+}
+.empty-state p {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.settings-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  padding: 24px;
+  place-items: center;
+  background: rgb(18 29 26 / 62%);
+}
+.close-button {
+  flex: 0 0 auto;
+  color: #42504c;
+  border-color: #d4dcda;
+}
+.close-button:hover {
+  background: #f1f4f3;
+}
+.batch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.batch-toolbar > .ui-input {
+  flex: 1 1 200px;
+}
+
+/* ---- desktop-next.css 覆盖层 ---- */
+.surface {
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), var(--surface-alpha));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.surface {
+  padding: 24px;
+}
+/* 页面大标题已移除，section-heading 只用于卡片内小标题（含可选描述与右侧图标/操作）。 */
+.section-heading {
+  margin-bottom: 14px;
+}
+.section-heading h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 22px;
+}
+.section-heading p {
+  color: var(--muted);
+  margin-top: 3px;
+}
+.section-heading > svg {
+  color: var(--accent);
+}
+.primary-button,
+.secondary-button,
+.danger-button {
+  height: auto;
+  min-height: 36px;
+  padding: 9px 14px;
+  font-size: 11px;
+  border-radius: 7px;
+}
+.primary-button {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+  min-width: 0;
+}
+.primary-button:hover:not(:disabled) {
+  background: var(--accent-strong);
+  filter: brightness(1.08);
+}
+.secondary-button {
+  color: var(--ink);
+  background: rgba(var(--surface-rgb), 0.85);
+  border-color: var(--line);
+}
+.secondary-button:hover:not(:disabled) {
+  background: var(--tint);
+}
+.text-button {
+  color: var(--accent);
+}
+.text-button:hover {
+  color: var(--accent);
+  background: var(--tint);
+}
+/* 图标按钮默认幽灵化：无边框、透明底，hover/focus 才浮现浅底；
+   .danger 修饰类用于删除等危险操作（hover 转危险语义色），
+   .icon-button--bordered 用于深色/图片底等需要常驻描边的场景。 */
+.icon-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  transition: background-color 0.12s ease, color 0.12s ease,
+    border-color 0.12s ease;
+}
+.icon-button:hover:not(:disabled),
+.icon-button:focus-visible:not(:disabled) {
+  background: var(--tint);
+  border-color: transparent;
+}
+.icon-button.danger:hover:not(:disabled),
+.icon-button.danger:focus-visible:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-tint);
+}
+.icon-button--bordered {
+  background: rgba(var(--surface-rgb), 0.85);
+  border-color: var(--line);
+}
+.icon-button--bordered:hover:not(:disabled) {
+  background: var(--tint);
+}
+.field > span {
+  color: var(--muted);
+}
+
+/* 设置条目行（设置页与 DEV 面板共用的"标题/描述 + 右侧操作"模式）：
+   只定义结构与密度；卡片标题尺寸等页面差异由各页 css 覆盖。 */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.settings-row + .settings-row {
+  border-top: 0;
+}
+.settings-row > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.settings-row strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  /* 标签名保持一行，不被右侧控件压缩成竖排 */
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.settings-row .ui-select {
+  /* 重置组件默认的 width:100%：设置行里取内容宽度，靠右排列 */
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 175px;
+  font-size: 12px;
+}
+/* 描述文字：正常字体、自动换行、占满可用宽度，不做省略。 */
+.settings-row p {
+  max-width: none;
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.settings-row strong + p {
+  margin-top: 4px;
+}
+/* 路径/版本等代码型单行值：等宽字体，超长省略，配合 title 悬浮看全。 */
+.settings-path {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 760px) {
+  .settings-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .settings-row .settings-actions {
+    align-self: flex-end;
+  }
+  .settings-row .ui-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.modal-backdrop {
+  background: #14291f70;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.close-button {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.close-button:hover {
+  background: var(--tint);
+}
+.source-picker h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.source-picker .section-heading {
+  margin-bottom: 14px;
+}
+.source-picker p {
+  line-height: 1.7;
+}
+.error-state {
+  color: #ad433b;
+  background: #fff2f0;
+  border-color: #efc5bf;
+}
+[data-theme-mode='dark'] .error-state {
+  color: #ffb3a9;
+  background: #402b2b;
+  border-color: #71504b;
+}
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+.empty-state {
+  color: var(--muted);
+  margin-top: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}

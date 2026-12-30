@@ -1,0 +1,30 @@
+[package]
+name = "asoul-cut-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Shared A-SOUL Cut business kernel, independent of Tauri"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+tokio = { version = "=1.53.1", features = ["fs", "io-util", "process", "sync", "time", "macros", "rt-multi-thread"] }
+uuid = { version = "=1.26.1", features = ["v4"] }
+url = "=2.5.8"
+keyring = { version = "=3.6.3", features = ["apple-native", "windows-native"] }
+sha2 = "=0.10.9"
+reqwest = { version = "=0.13.5", default-features = false, features = ["native-tls", "system-proxy", "stream"] }
+httpdate = "=1.0.3"
+unicode-normalization = "=0.1.25"
+zip = { version = "=0.6.6", default-features = false, features = ["deflate"] }
+# 诊断日志需要本地时区时间；只启用 clock，不引入序列化特性。
+chrono = { version = "=0.4.45", default-features = false, features = ["std", "clock"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.189"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_JobObjects",
+  "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_Security"
+] }

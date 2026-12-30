@@ -1,0 +1,74 @@
+/* ClockInput 私有样式：切片区输入框密度 + 三列滚动面板。
+   浮层定位/portal/翻转由 Popover 负责，.clock-popup 只覆盖外观。 */
+
+/* 选择器需高过全局 input:not([type]...) 三重排除的 (0,3,1) 与 .ui-input(0,1,0)，
+   保持切片区 28px 小密度；基于真实 DOM 链提权，不用 !important */
+fieldset.clip-options .popover-trigger input.clock-text {
+  width: 80px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  /* 与切片区其他控件一致使用 canvas 底色，避免纯白输入块（亮/暗主题均跟随） */
+  background: var(--canvas);
+  font-size: 11px;
+  text-align: center;
+}
+fieldset.clip-options .popover-trigger input.clock-text:disabled {
+  opacity: 0.6;
+}
+/* Popover 卡片覆盖：三列横排、紧凑内边距、统一菜单阴影（暗色跟随 token）。 */
+.clock-popup {
+  max-width: none;
+  padding: 8px 6px 6px;
+  border-radius: 8px;
+  box-shadow: var(--menu-shadow);
+}
+.clock-panel {
+  display: flex;
+  gap: 4px;
+}
+.clock-column-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.clock-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  height: 176px;
+  overflow-y: auto;
+  padding: 0 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* 不使用 scroll-snap：60 个密集吸附点会截断快速滚轮的惯性滚动，
+     表现为滚几下被拉停/失效。展开时的当前值居中由 JS scrollIntoView 完成。 */
+  /* 滚到列头/列尾不把滚动链传给背后页面，避免面板中途重定位 */
+  overscroll-behavior: contain;
+}
+.clock-column::-webkit-scrollbar {
+  display: none;
+}
+.clock-column button {
+  min-width: 36px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.clock-column button:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.clock-column button.active {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+}
+.clock-column-label {
+  font-size: 9px;
+  color: var(--muted);
+}

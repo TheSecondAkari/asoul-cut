@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A-SOUL Cut · 桌面设计预览</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./preview.js" defer></script>
+  </head>
+  <body>
+    <div class="review-bar">
+      <div>
+        <strong>DESIGN STUDY <span>01</span></strong
+        ><span class="review-note">独立交互原型 · 示例内容，下载仅演示</span>
+      </div>
+      <div class="review-actions">
+        <label
+          >窗口
+          <select id="platform" aria-label="预览操作系统">
+            <option value="mac">macOS</option>
+            <option value="windows">Windows</option>
+          </select></label
+        >
+        <button id="darkToggle" class="review-button">切换深色</button>
+        <button id="themeToggle" class="review-button">主题与自定义 ↗</button>
+      </div>
+    </div>
+    <div class="desktop-window" id="app" data-platform="mac">
+      <header class="titlebar">
+        <div class="traffic-lights" aria-label="macOS 原生按钮位置示意">
+          <i></i><i></i><i></i>
+        </div>
+        <span class="window-title">A-SOUL Cut</span>
+        <span class="window-caption">把喜欢的瞬间，留在身边。</span>
+        <div class="windows-controls" aria-label="Windows 窗口按钮位置示意">
+          <span>─</span><span>□</span><span>×</span>
+        </div>
+      </header>
+      <div class="app-layout">
+        <div class="content-backdrop" aria-hidden="true"></div>
+        <aside class="sidebar">
+          <div class="brand">
+            <span class="brand-mark">A<span>✦</span></span>
+            <div>A-SOUL <b>Cut</b><small>你的影音收藏夹</small></div>
+          </div>
+          <button class="add-primary" data-action="add">
+            <span>＋</span> 添加视频 <kbd>⌘ K</kbd>
+          </button>
+          <div class="nav-label">工作空间</div>
+          <nav aria-label="主导航">
+            <button data-view="tasks" class="active">
+              <span data-icon="grid"></span>下载任务 <b id="navCount">3</b>
+            </button>
+            <button data-view="themes">
+              <span data-icon="palette"></span>外观与主题
+              <span class="nav-dot"></span>
+            </button>
+            <button data-view="settings">
+              <span data-icon="settings"></span>下载偏好
+            </button>
+          </nav>
+          <div class="sidebar-scene">
+            <div class="scene-ring"></div>
+            <div id="mascot" class="mascot"></div>
+            <div class="scene-copy">
+              <small>陪伴每一次收藏</small
+              ><strong id="sceneName">花间来信</strong>
+            </div>
+          </div>
+          <button class="theme-shortcut" data-view="themes">
+            <span class="theme-dot"></span
+            ><span id="currentTheme">花间来信</span><span>⌄</span>
+          </button>
+          <div class="account">
+            <div class="avatar">A</div>
+            <div><strong>本地空间</strong><small>预览模式</small></div>
+            <span class="online-dot"></span>
+          </div>
+        </aside>
+        <main id="main" tabindex="-1">
+          <section id="tasksView" class="view">
+            <div class="page-heading">
+              <h1>下载任务<span class="tiny-star">✦</span></h1>
+              <p>喜欢的视频、歌声和片段，都在这里。</p>
+            </div>
+            <div class="list-toolbar">
+              <div class="tabs" role="tablist" aria-label="任务状态">
+                <button data-filter="draft" class="active" role="tab">
+                  待下载 <span id="draftCount">3</span></button
+                ><button data-filter="active" role="tab">
+                  进行中 <span id="activeCount">0</span></button
+                ><button data-filter="done" role="tab">
+                  已完成 <span id="doneCount">0</span>
+                </button>
+              </div>
+              <label class="search"
+                ><span data-icon="search"></span
+                ><input
+                  id="search"
+                  placeholder="搜索任务"
+                  aria-label="搜索任务"
+              /></label>
+            </div>
+            <div class="selection-bar">
+              <label
+                ><input id="selectAll" type="checkbox" checked /> 全选</label
+              ><span id="selectionCount">已选 3 项</span
+              ><button id="applyPrefs">应用默认质量</button>
+            </div>
+            <div id="taskList" class="task-list"></div>
+            <footer class="task-footer">
+              <div>
+                <span class="folder-symbol" data-icon="folder"></span>
+                <div>
+                  <small>保存位置</small
+                  ><strong id="outputPath">下载 / A-SOUL 收藏</strong>
+                </div>
+              </div>
+              <div>
+                <span id="totalSize">约 1.27 GB</span
+                ><button id="startSelected" class="primary-button">
+                  <span data-icon="download"></span
+                  ><span id="startLabel">下载所选 · 3</span>
+                </button>
+              </div>
+            </footer>
+          </section>
+          <section id="themesView" class="view" hidden>
+            <div class="page-heading">
+              <div class="eyebrow">MAKE IT YOURS</div>
+              <div class="heading-line">
+                <h1>给收藏一点个性<span class="tiny-star">✦</span></h1>
+                <button id="resetTheme" class="quiet-button">恢复预设</button>
+              </div>
+              <p>熟悉的角色，喜欢的颜色。选一个属于你的桌面。</p>
+            </div>
+            <div class="theme-heading">
+              <h2>预设主题 <span>08</span></h2>
+              <span>角色插画来自现有插件素材</span>
+            </div>
+            <div id="themeGrid" class="theme-grid"></div>
+            <section class="customization">
+              <div class="custom-heading">
+                <div class="eyebrow">A LITTLE MORE YOU</div>
+                <h2>从喜欢的主题开始，自由调整</h2>
+                <p>颜色、背景与卡片质感会即时更新。</p>
+              </div>
+              <div class="custom-controls">
+                <label>图片适配
+                  <select id="backgroundFit">
+                    <option value="cover">铺满裁切</option>
+                    <option value="contain">完整显示</option>
+                  </select>
+                  <small>保持图片比例；完整显示时空白处使用主题底色。</small>
+                </label>
+                <label>背景范围
+                  <select id="backgroundScope">
+                    <option value="content">仅内容区</option>
+                    <option value="workspace">内容区与侧栏</option>
+                  </select>
+                  <small>包含侧栏时使用同一张连续背景。</small>
+                </label>
+                <label
+                  >强调色<input type="color" id="accentColor" value="#34796b"
+                /></label>
+                <label
+                  >背景浓度 <output id="artValue">35%</output
+                  ><input
+                    type="range"
+                    id="artOpacity"
+                    min="0"
+                    max="100"
+                    value="35"
+                /></label>
+                <label
+                  >卡片不透明度 <output id="surfaceValue">94%</output
+                  ><input
+                    type="range"
+                    id="surfaceOpacity"
+                    min="70"
+                    max="100"
+                    value="94"
+                /></label>
+                <label
+                  >卡片圆角 <output id="radiusValue">14px</output
+                  ><input type="range" id="radius" min="0" max="24" value="14"
+                /></label>
+                <label
+                  >背景柔化 <output id="blurValue">0px</output
+                  ><input type="range" id="artBlur" min="0" max="12" value="0"
+                /></label>
+                <label
+                  >插画位置 <output id="positionValue">68%</output
+                  ><input
+                    type="range"
+                    id="artPosition"
+                    min="0"
+                    max="100"
+                    value="68"
+                /></label>
+              </div>
+              <fieldset id="sidebarAppearance" class="sidebar-appearance">
+                <legend>侧栏质感</legend>
+                <p id="sidebarHint">背景范围包含侧栏后，可调整以下效果。</p>
+                <div class="custom-controls">
+                  <label>侧栏不透明度 <output id="sidebarOpacityValue">72%</output>
+                    <input type="range" id="sidebarOpacity" aria-label="侧栏不透明度" min="0" max="100" value="72">
+                  </label>
+                  <label>侧栏背景模糊 <output id="sidebarBlurValue">12px</output>
+                    <input type="range" id="sidebarBlur" aria-label="侧栏背景模糊" min="0" max="30" value="12">
+                  </label>
+                </div>
+              </fieldset>
+              <div class="custom-bottom">
+                <label class="check-label"
+                  ><input id="showMascot" type="checkbox" checked />
+                  显示侧栏角色</label
+                ><label class="check-label"
+                  ><input id="motion" type="checkbox" checked /> 轻量动效</label
+                >
+                <div class="custom-buttons">
+                  <label class="quiet-button upload-button"
+                    >选择本地背景<input
+                      id="imageUpload"
+                      class="file-input"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      aria-label="选择本地背景图片" /></label>
+                  <label class="quiet-button upload-button"
+                    >选择本地角色<input
+                      id="mascotUpload"
+                      class="file-input"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      aria-label="选择本地角色图片" /></label
+                  ><button id="exportTheme" class="quiet-button">
+                    导出主题配置
+                  </button>
+                </div>
+              </div>
+              <p class="custom-note">
+                调整自动保存在当前浏览器。建议角色使用透明背景 PNG；自选背景和角色仅用于本次预览，配置导出不包含图片。
+              </p>
+            </section>
+          </section>
+          <section id="settingsView" class="view" hidden>
+            <div class="page-heading">
+              <div class="eyebrow">LESS REPEATING, MORE COLLECTING</div>
+              <h1>下载偏好<span class="tiny-star">✦</span></h1>
+              <p>设定一次，新添加的视频会优先使用你的选择。</p>
+            </div>
+            <div class="settings-card">
+              <h2>默认质量</h2>
+              <p>现有任务保留各自的选择。</p>
+              <div class="setting-row">
+                <div>
+                  <strong>画质</strong
+                  ><small>优先选择上限内的最高可用画质</small>
+                </div>
+                <select id="prefQuality">
+                  <option value="4K">最高可用</option>
+                  <option value="1080P">最高到 1080P</option>
+                  <option value="720P">最高到 720P</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>视频编码</strong
+                  ><small>同一画质下优先使用此编码</small>
+                </div>
+                <select id="prefCodec">
+                  <option>H.264</option>
+                  <option>HEVC</option>
+                  <option>AV1</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>音频</strong><small>选择格式内最高可用码率</small>
+                </div>
+                <select id="prefAudio">
+                  <option>AAC</option>
+                  <option>FLAC</option>
+                  <option>EC-3</option>
+                </select>
+              </div>
+            </div>
+            <div class="settings-card">
+              <h2>文件保存</h2>
+              <div class="setting-row">
+                <div>
+                  <strong>默认下载目录</strong
+                  ><small>添加后的任务仍可单独调整</small>
+                </div>
+                <input
+                  id="defaultPath"
+                  value="下载 / A-SOUL 收藏"
+                  aria-label="默认下载目录"
+                />
+              </div>
+              <p class="custom-note">
+                此处仅演示路径编辑，原生目录选择在正式应用中接入。
+              </p>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="statusbar">
+        <span><i></i> <span id="runtimeStatus">准备好了，随时开始</span></span
+        ><span>本地保存 <b>·</b> A-SOUL Cut <b>✦</b></span>
+      </div>
+    </div>
+    <p class="preview-caption">
+      设计方向 01 · 插画陪伴 × 清晰工具界面
+      <span>主题不改变布局，专注时也可以关闭装饰。</span>
+    </p>
+    <dialog id="addDialog">
+      <form id="addForm">
+        <div class="dialog-heading">
+          <span class="eyebrow">ADD TO YOUR ARCHIVE</span
+          ><button
+            type="button"
+            class="icon-button"
+            id="closeDialog"
+            aria-label="关闭添加窗口"
+          >
+            ×
+          </button>
+        </div>
+        <h2>下一段收藏，从这里开始。</h2>
+        <p>粘贴视频链接，或试试示例合集。</p>
+        <label class="url-field"
+          ><span data-icon="link"></span
+          ><input
+            id="videoUrl"
+            placeholder="粘贴哔哩哔哩视频链接或 BV 号"
+            autocomplete="off"
+            required /></label
+        ><button type="button" id="useExample" class="text-button">
+          使用 A-SOUL 示例合集 ↗
+        </button>
+        <div id="processing" hidden>
+          <div class="processing-line">
+            <span class="spinner"></span
+            ><strong id="processText">正在获取视频信息…</strong
+            ><span id="processCount">0 / 3</span>
+          </div>
+          <div class="progress-track"><i id="processBar"></i></div>
+          <p>处理完成后，将添加到待下载列表。</p>
+        </div>
+        <div class="dialog-footer">
+          <small>原型仅演示流程，不请求 B 站接口</small
+          ><button class="primary-button" id="addSubmit">
+            解析并添加 <span>→</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

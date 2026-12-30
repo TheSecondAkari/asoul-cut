@@ -1,0 +1,106 @@
+/* Must match TITLEBAR_HEIGHT_DIP=40, WINDOW_BUTTON_WIDTH_DIP=46 in Rust. */
+.titlebar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: space-between;
+  /* 跟随主题预设/暗色模式（--sidebar 随预设切换，--surface 固定近白不联动），
+     与左侧导航同色形成连续的窗口边框区。 */
+  background: var(--sidebar);
+  color: var(--ink);
+  user-select: none;
+}
+/* 标题栏与侧栏同色连续，与内容区之间也不画分割线，整体背景保持连续。 */
+
+/* 背景范围覆盖到顶栏时，顶栏与侧栏一样透出插画；质感由主题页滑杆控制。 */
+[data-background-scope='window'] .titlebar {
+  background: color-mix(
+    in srgb,
+    var(--sidebar) var(--titlebar-opacity),
+    transparent
+  );
+  backdrop-filter: blur(var(--titlebar-blur));
+  -webkit-backdrop-filter: blur(var(--titlebar-blur));
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-background-scope='window'] .titlebar {
+    background: var(--sidebar);
+  }
+}
+/* 跟随桌面：顶栏完全透出系统磨砂背衬，不再叠 CSS 底色与模糊。 */
+[data-background-scope='desktop'] .titlebar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.frame-custom .titlebar,
+.frame-custom .window-controls {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+/* Rust 非客户区子类就绪前的 JS 兜底阶段：必须关闭 app-region，否则
+   浏览器吞掉 DOM 事件，drag-region 与按钮点击都不会触发。 */
+body.native-titlebar-pending .frame-custom .titlebar,
+body.native-titlebar-pending .frame-custom .window-controls {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.titlebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 14px;
+  font-size: 12px;
+}
+
+.titlebar-brand img {
+  width: 20px;
+  height: 20px;
+}
+
+.window-controls {
+  display: grid;
+  width: 138px;
+  height: 40px;
+  grid-template-columns: repeat(3, 46px);
+}
+
+.window-control {
+  display: grid;
+  width: 46px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.frame-custom .window-control.is-hovered,
+.frame-compat .window-control:hover,
+body.native-titlebar-pending .frame-custom .window-control:hover {
+  background: rgb(128 128 128 / 18%);
+}
+
+.frame-custom .window-control.close.is-hovered,
+.frame-compat .window-control.close:hover,
+body.native-titlebar-pending .frame-custom .window-control.close:hover {
+  background: #c42b1c;
+  color: white;
+}
+
+.app-shell.frame-custom .app-layout,
+.app-shell.frame-compat .app-layout {
+  height: calc(100% - 40px);
+  min-height: 0;
+}

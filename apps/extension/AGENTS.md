@@ -51,6 +51,7 @@ pnpm build:extension && pnpm check:extension
 
 # 发布：打包当前构建产物为 zip + SHA256SUMS（输出 apps/extension/release/，已忽略）
 pnpm package:extension
+# 发版前在 apps/extension/release_notes.json 填写本版本更新说明
 # 预演/推送 extension-v<version> tag，触发 release-extension.yml 仅发布到 GitHub Release
 pnpm release:extension:dry
 pnpm release:extension

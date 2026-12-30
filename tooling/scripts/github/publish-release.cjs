@@ -35,18 +35,26 @@ const notesFile = valueOf('--notes-file');
 const bodyArg = valueOf('--body');
 const assets = collectAssets();
 
-if (notesFile && bodyArg !== undefined)
-  throw new Error('--notes-file 与 --body 不能同时使用');
-
-let body = bodyArg;
+let notesBody = '';
 if (notesFile) {
   const notes = JSON.parse(fs.readFileSync(path.resolve(notesFile), 'utf8'));
-  if (!Array.isArray(notes.releaseNotes) || !notes.releaseNotes.length)
-    throw new Error(`${notesFile}: releaseNotes 必须为非空数组`);
-  body = notes.releaseNotes.map((line) => `- ${line}`).join('\n');
-  if (notes.releaseNotesUrl) body += `\n\n更新说明：${notes.releaseNotesUrl}`;
+  if (!Array.isArray(notes.releaseNotes))
+    throw new Error(`${notesFile}: releaseNotes 必须为数组`);
+  notesBody = notes.releaseNotes
+    .map((line) => String(line).trim())
+    .filter(Boolean)
+    .map((line) => `- ${line}`)
+    .join('\n');
+  if (notes.releaseNotesUrl) {
+    notesBody += `${notesBody ? '\n\n' : ''}更新说明：${notes.releaseNotesUrl}`;
+  }
 }
-if (!body || !body.trim()) throw new Error('Release 说明不能为空');
+// 版本更新文案在前，固定说明（如安装步骤）在后。
+const body = [notesBody, bodyArg ?? '']
+  .map((part) => part.trim())
+  .filter(Boolean)
+  .join('\n\n');
+if (!body) throw new Error('Release 说明不能为空');
 if (!assets.length) throw new Error('至少需要一个 --asset');
 
 const assetFiles = assets.map((file) => {

@@ -79,6 +79,7 @@ jobs:
           node tooling/scripts/github/publish-release.cjs \
             --tag "extension-v${version}" \
             --title "A-SOUL Cut Extension v${version}" \
+            --notes-file apps/extension/release_notes.json \
             --body "$body" \
             --asset "apps/extension/release/asoul-cut-extension-v3-${version}.zip" \
             --asset apps/extension/release/SHA256SUMS.txt

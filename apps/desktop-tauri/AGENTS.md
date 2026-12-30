@@ -140,7 +140,9 @@ workflow 为 `.github/workflows/release.yml`：推 `tauri-v<version>` tag 即在
 windows-latest 与 macos-latest 并行构建，先发布主仓库 GitHub Release（双 zip +
 `SHA256SUMS.txt`，使用内置 `GITHUB_TOKEN`），再发布到 Gitee 并更新清单；
 手动 workflow_dispatch 只构建预演；首次使用前需在 GitHub 仓库 Settings → Secrets
-配置 `ASOUL_GITEE_TOKEN`。插件由 `.github/workflows/release-extension.yml`
+配置 `ASOUL_GITEE_TOKEN`。Gitee 发布步骤允许失败（`continue-on-error`），失败时
+`update-tauri.json` 不更新，需按发布文档 6.6 用 `pnpm release:desktop:local --replace`
+本地兜底补发。插件由 `.github/workflows/release-extension.yml`
 （tag `extension-v<version>`）单独构建并仅发布到 GitHub Release，不上 Gitee。
 本机一条命令完成打 tag 并推送：`node tooling/scripts/tauri/tag-release.cjs`
 （版本取 package.json，会先校验 tag 与远端状态）。

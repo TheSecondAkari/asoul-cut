@@ -155,7 +155,19 @@ jobs:
             --asset "apps/desktop-tauri/release/artifacts/darwin-universal/asoul-cut-mac-universal-${version}.zip" \
             --asset apps/desktop-tauri/release/SHA256SUMS.txt
 
-      - name: Publish release and update manifest
+      # 海外 runner 上传 Gitee 偶发超时：此步骤允许失败，不阻塞 GitHub Release 结果；
+      # 失败时 update-tauri.json 不会更新，需用本地兜底命令补发（--replace）。
+      - name: Publish Gitee release (best effort)
+        id: gitee_publish
+        continue-on-error: true
         env:
           ASOUL_GITEE_TOKEN: ${{ secrets.ASOUL_GITEE_TOKEN }}
         run: node tooling/scripts/tauri/release.cjs
+
+      - name: Warn when Gitee publish failed
+        if: steps.gitee_publish.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::warning::Gitee 发布失败；GitHub Release 已创建，请使用本地兜底命令 pnpm release:desktop:local --replace 补发到 Gitee"
+          echo "### Gitee 发布失败（步骤允许失败）" >> "$GITHUB_STEP_SUMMARY"
+          echo "GitHub Release 已发布；Gitee Release / update-tauri.json 未完成，请按 docs/桌面端版本更新检查方案.md 用本地兜底命令补发。" >> "$GITHUB_STEP_SUMMARY"

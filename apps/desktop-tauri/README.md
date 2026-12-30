@@ -83,7 +83,9 @@ macOS 应按 [验收策略](../../.trae/specs/desktop-tauri-migration/acceptance
    ubuntu 发布机：先发布主仓库 GitHub Release（双 zip + `SHA256SUMS.txt`），
    再经 `tooling/scripts/tauri/release.cjs` 调 Gitee API 同步桌面端：
    建 Release（tag `tauri-v<version>`）→ 传双 zip → 最后写
-   `update-tauri.json`。任一平台失败或双包未传完，清单不会更新。
+   `update-tauri.json`。任一平台失败或双包未传完，清单不会更新。Gitee 发布步骤
+   允许失败（海外 runner 上传偶发超时），失败时需按发布文档 6.6 用
+   `pnpm release:desktop:local --replace` 本地兜底补发。
 7. 发布后抽查 GitHub Release 附件、Gitee 双附件匿名下载、`update-tauri.json`
    raw 内容、旧客户端更新提示。
 8. 前置：GitHub 仓库 Settings → Secrets 配置 `ASOUL_GITEE_TOKEN`（Gitee 私人
